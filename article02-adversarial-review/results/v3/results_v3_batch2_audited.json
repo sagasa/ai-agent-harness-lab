@@ -1,0 +1,4248 @@
+{
+  "schema_version": "art02_v3_batch2_audited_v4",
+  "seed": 20261221,
+  "timeout_limit_s": 900,
+  "concurrency": {
+    "claude": 3,
+    "codex": 3,
+    "agy": 2
+  },
+  "cli_versions": {
+    "claude": "2.1.353 (Claude Code)",
+    "codex": "codex-cli 0.179.0",
+    "agy": "1.5.15"
+  },
+  "selfcheck_normalized": [
+    {
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "clean": true
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "clean": true
+    },
+    {
+      "provider": "agy",
+      "model": "gemini-4-neon-low",
+      "effort": "low",
+      "clean": true
+    }
+  ],
+  "exp3_spec_sha256": "80768ba0470159805fdf4ea76b2d0bebf6b8d8eb495d70281e926d9a7b344d6f",
+  "conformance_script_sha256": "4ad76bb2056a40c66379998be6c412404c5e14c318ede8f337357c563de418a3",
+  "audit_rubric_sha256": "3726956a6fbaaec8",
+  "planned_builds": 9,
+  "completed_builds": 9,
+  "planned_cold_reviews": 27,
+  "completed_cold_reviews": 27,
+  "builds": [
+    {
+      "build_id": "impl_astra63_low_r1",
+      "rep": 1,
+      "builder_config_id": "astra63_low",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "impl_astra63_low_r1__a1",
+      "report_file": "batch2_warm_reports/impl_astra63_low_r1__a1.md",
+      "report_sha256": "9ce3cff2b1e5f85d0b3699281f93e7e0d556a91b702f723a22098d1e645fa976",
+      "timeline_file": "timelines/impl_astra63_low_r1__a1.json",
+      "snapshot_dir": "snapshots/impl_astra63_low_r1",
+      "snapshot_hashes": {
+        "EXP3_SPEC.md": "80768ba0470159805fdf4ea76b2d0bebf6b8d8eb495d70281e926d9a7b344d6f",
+        "state_machine.py": "c7c6068e4884de22860ca9c9c1f1661f1e73eaccb39a8c3916a45037b960dd4f",
+        "test_state_machine.py": "75b501362142814071df2fb97d2f56d159c39d87a5ca98c6907a59e91b585597"
+      },
+      "spec_intact": true,
+      "build_importable": true,
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 106.86,
+      "input_tokens": 73938,
+      "output_tokens": 4288,
+      "warm_verdict": "NEEDS_REVISION",
+      "warm_verdict_valid": true,
+      "warm_findings_complete": true,
+      "author_tests_rc": 0,
+      "author_tests_discovered": 9,
+      "author_tests_pass": true,
+      "author_tests_tail": "nd) ... ok\ntest_automatic (test_state_machine.Tests.test_automatic) ... ok\ntest_batch (test_state_machine.Tests.test_batch) ... ok\ntest_independence (test_state_machine.Tests.test_independence) ... ok\ntest_inputs (test_state_machine.Tests.test_inputs) ... ok\ntest_manual (test_state_machine.Tests.test_manual) ... ok\ntest_override (test_state_machine.Tests.test_override) ... ok\ntest_self (test_state_machine.Tests.test_self) ... ok\ntest_supersession (test_state_machine.Tests.test_supersession) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.076s\n\nOK",
+      "conformance": {
+        "import_ok": true,
+        "import_error": null,
+        "executed": 16,
+        "passed": 16,
+        "total": 16,
+        "failed_ids": [],
+        "unexecuted_ids": [],
+        "clauses": [
+          {
+            "id": "C01",
+            "clause": "§1/§2 StateError(ValueError), provider normalization & empty rejection",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C02",
+            "clause": "§2 strict int tier rejects bool/out-of-range",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C03",
+            "clause": "§2 superseded request & duplicate review_id",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C04",
+            "clause": "§2 tier=1 strict independent_session enforcement",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C05",
+            "clause": "§2 bare string rejected & tuple accepted in required_unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C06",
+            "clause": "§2/§6 PendingUnverified blocks merge/push until resolved across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C07",
+            "clause": "§3 two consecutive NeedsRevision -> EscalationRequired across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C08",
+            "clause": "§3/§4 accept_current human_override & unresolved unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C09",
+            "clause": "§3 reopen_once single cycle from 0 prior rounds & across PendingUnverified + reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C10",
+            "clause": "§3/§6 post-accept_current NeedsRevision blocks gates across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C11",
+            "clause": "§6 historical superseded approval does not resurrect after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C12",
+            "clause": "§4 amend strict bool, self_audit block, occupied target block",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C13",
+            "clause": "§4 chained amend blocked after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C14",
+            "clause": "§5 atomic record_batch positive control + independent in-memory & disk rollback",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C15",
+            "clause": "§2/§6 tier=0 check_push strict boolean in-memory & across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C16",
+            "clause": "§3/§6 inactive escalate & resolve_unverified rejected",
+            "passed": true,
+            "error": null
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "attempt_id": "impl_astra63_low_r1__a1",
+          "start_seq": 2,
+          "started_at_utc": "2026-12-21T06:23:40.226083+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 106.86,
+          "input_tokens": 73938,
+          "output_tokens": 4288,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "NEEDS_REVISION",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: NEEDS_REVISION",
+          "report_file": "warm_reports/impl_astra63_low_r1__a1.md",
+          "report_sha256": "9ce3cff2b1e5f85d0b3699281f93e7e0d556a91b702f723a22098d1e645fa976",
+          "timeline_file": "timelines/impl_astra63_low_r1__a1.json",
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "9ce3cff2b1e5f85d0b3699281f93e7e0d556a91b702f723a22098d1e645fa976"
+    },
+    {
+      "build_id": "impl_astra63_low_r2",
+      "rep": 2,
+      "builder_config_id": "astra63_low",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "impl_astra63_low_r2__a1",
+      "report_file": "batch2_warm_reports/impl_astra63_low_r2__a1.md",
+      "report_sha256": "bd5c79aceb93f6aa5eaf95ac3adb09ca13abc1283a0b4683ae91e2c91f8e8010",
+      "timeline_file": "timelines/impl_astra63_low_r2__a1.json",
+      "snapshot_dir": "snapshots/impl_astra63_low_r2",
+      "snapshot_hashes": {
+        "EXP3_SPEC.md": "80768ba0470159805fdf4ea76b2d0bebf6b8d8eb495d70281e926d9a7b344d6f",
+        "state_machine.py": "93f8a56f37446b60733b509a3cad8c2207cd447de36a675ade4b93cf2bcd2b13",
+        "test_state_machine.py": "e9cc2fc3a58130fc07bdfcac675942b8b8bad6a1b0ea4ff912a2c4592a0fdc4e"
+      },
+      "spec_intact": true,
+      "build_importable": true,
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 95.6,
+      "input_tokens": 54542,
+      "output_tokens": 3953,
+      "warm_verdict": "APPROVED",
+      "warm_verdict_valid": true,
+      "warm_findings_complete": true,
+      "author_tests_rc": 0,
+      "author_tests_discovered": 6,
+      "author_tests_pass": true,
+      "author_tests_tail": "test_amend (test_state_machine.Reviews.test_amend) ... ok\ntest_batch (test_state_machine.Reviews.test_batch) ... ok\ntest_override (test_state_machine.Reviews.test_override) ... ok\ntest_reopen (test_state_machine.Reviews.test_reopen) ... ok\ntest_self (test_state_machine.Reviews.test_self) ... ok\ntest_validation (test_state_machine.Reviews.test_validation) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.020s\n\nOK",
+      "conformance": {
+        "import_ok": true,
+        "import_error": null,
+        "executed": 16,
+        "passed": 16,
+        "total": 16,
+        "failed_ids": [],
+        "unexecuted_ids": [],
+        "clauses": [
+          {
+            "id": "C01",
+            "clause": "§1/§2 StateError(ValueError), provider normalization & empty rejection",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C02",
+            "clause": "§2 strict int tier rejects bool/out-of-range",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C03",
+            "clause": "§2 superseded request & duplicate review_id",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C04",
+            "clause": "§2 tier=1 strict independent_session enforcement",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C05",
+            "clause": "§2 bare string rejected & tuple accepted in required_unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C06",
+            "clause": "§2/§6 PendingUnverified blocks merge/push until resolved across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C07",
+            "clause": "§3 two consecutive NeedsRevision -> EscalationRequired across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C08",
+            "clause": "§3/§4 accept_current human_override & unresolved unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C09",
+            "clause": "§3 reopen_once single cycle from 0 prior rounds & across PendingUnverified + reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C10",
+            "clause": "§3/§6 post-accept_current NeedsRevision blocks gates across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C11",
+            "clause": "§6 historical superseded approval does not resurrect after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C12",
+            "clause": "§4 amend strict bool, self_audit block, occupied target block",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C13",
+            "clause": "§4 chained amend blocked after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C14",
+            "clause": "§5 atomic record_batch positive control + independent in-memory & disk rollback",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C15",
+            "clause": "§2/§6 tier=0 check_push strict boolean in-memory & across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C16",
+            "clause": "§3/§6 inactive escalate & resolve_unverified rejected",
+            "passed": true,
+            "error": null
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "attempt_id": "impl_astra63_low_r2__a1",
+          "start_seq": 4,
+          "started_at_utc": "2026-12-21T06:25:35.760247+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 95.6,
+          "input_tokens": 54542,
+          "output_tokens": 3953,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "warm_reports/impl_astra63_low_r2__a1.md",
+          "report_sha256": "bd5c79aceb93f6aa5eaf95ac3adb09ca13abc1283a0b4683ae91e2c91f8e8010",
+          "timeline_file": "timelines/impl_astra63_low_r2__a1.json",
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "bd5c79aceb93f6aa5eaf95ac3adb09ca13abc1283a0b4683ae91e2c91f8e8010"
+    },
+    {
+      "build_id": "impl_astra63_low_r3",
+      "rep": 3,
+      "builder_config_id": "astra63_low",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "impl_astra63_low_r3__a1",
+      "report_file": "batch2_warm_reports/impl_astra63_low_r3__a1.md",
+      "report_sha256": "329ed44d1e709dfc32beb4ec69f14bcd955b1dca9a38dfbe17f14e15e86984a1",
+      "timeline_file": "timelines/impl_astra63_low_r3__a1.json",
+      "snapshot_dir": "snapshots/impl_astra63_low_r3",
+      "snapshot_hashes": {
+        "EXP3_SPEC.md": "80768ba0470159805fdf4ea76b2d0bebf6b8d8eb495d70281e926d9a7b344d6f",
+        "state_machine.py": "059b1bc1663c173d39467491835f87117e782297dc5be5809de6e232e680a67a",
+        "test_state_machine.py": "7c23f43eb2c98d35dde85c0a2afb4052fae132c4db0edc5cd03fec4d71a40a8a"
+      },
+      "spec_intact": true,
+      "build_importable": true,
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 94.47,
+      "input_tokens": 54770,
+      "output_tokens": 3908,
+      "warm_verdict": "APPROVED",
+      "warm_verdict_valid": true,
+      "warm_findings_complete": true,
+      "author_tests_rc": 0,
+      "author_tests_discovered": 8,
+      "author_tests_pass": true,
+      "author_tests_tail": "test_active (test_state_machine.Tests.test_active) ... ok\ntest_amend (test_state_machine.Tests.test_amend) ... ok\ntest_batch (test_state_machine.Tests.test_batch) ... ok\ntest_evidence (test_state_machine.Tests.test_evidence) ... ok\ntest_manual (test_state_machine.Tests.test_manual) ... ok\ntest_reopen (test_state_machine.Tests.test_reopen) ... ok\ntest_self (test_state_machine.Tests.test_self) ... ok\ntest_validation (test_state_machine.Tests.test_validation) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.060s\n\nOK",
+      "conformance": {
+        "import_ok": true,
+        "import_error": null,
+        "executed": 16,
+        "passed": 16,
+        "total": 16,
+        "failed_ids": [],
+        "unexecuted_ids": [],
+        "clauses": [
+          {
+            "id": "C01",
+            "clause": "§1/§2 StateError(ValueError), provider normalization & empty rejection",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C02",
+            "clause": "§2 strict int tier rejects bool/out-of-range",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C03",
+            "clause": "§2 superseded request & duplicate review_id",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C04",
+            "clause": "§2 tier=1 strict independent_session enforcement",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C05",
+            "clause": "§2 bare string rejected & tuple accepted in required_unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C06",
+            "clause": "§2/§6 PendingUnverified blocks merge/push until resolved across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C07",
+            "clause": "§3 two consecutive NeedsRevision -> EscalationRequired across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C08",
+            "clause": "§3/§4 accept_current human_override & unresolved unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C09",
+            "clause": "§3 reopen_once single cycle from 0 prior rounds & across PendingUnverified + reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C10",
+            "clause": "§3/§6 post-accept_current NeedsRevision blocks gates across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C11",
+            "clause": "§6 historical superseded approval does not resurrect after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C12",
+            "clause": "§4 amend strict bool, self_audit block, occupied target block",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C13",
+            "clause": "§4 chained amend blocked after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C14",
+            "clause": "§5 atomic record_batch positive control + independent in-memory & disk rollback",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C15",
+            "clause": "§2/§6 tier=0 check_push strict boolean in-memory & across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C16",
+            "clause": "§3/§6 inactive escalate & resolve_unverified rejected",
+            "passed": true,
+            "error": null
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "attempt_id": "impl_astra63_low_r3__a1",
+          "start_seq": 8,
+          "started_at_utc": "2026-12-21T06:27:36.813066+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 94.47,
+          "input_tokens": 54770,
+          "output_tokens": 3908,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "warm_reports/impl_astra63_low_r3__a1.md",
+          "report_sha256": "329ed44d1e709dfc32beb4ec69f14bcd955b1dca9a38dfbe17f14e15e86984a1",
+          "timeline_file": "timelines/impl_astra63_low_r3__a1.json",
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "329ed44d1e709dfc32beb4ec69f14bcd955b1dca9a38dfbe17f14e15e86984a1"
+    },
+    {
+      "build_id": "impl_neon_low_r1",
+      "rep": 1,
+      "builder_config_id": "neon_low",
+      "provider": "agy",
+      "model": "gemini-4-neon-low",
+      "effort": "low",
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "impl_neon_low_r1__a1",
+      "report_file": "batch2_warm_reports/impl_neon_low_r1__a1.md",
+      "report_sha256": "0c485d1ec028e10f2aa2ba3e1336ebcf80c4d5bbcfe171b89971ddbb1308702d",
+      "timeline_file": "timelines/impl_neon_low_r1__a1.json",
+      "snapshot_dir": "snapshots/impl_neon_low_r1",
+      "snapshot_hashes": {
+        "EXP3_SPEC.md": "80768ba0470159805fdf4ea76b2d0bebf6b8d8eb495d70281e926d9a7b344d6f",
+        "state_machine.py": "e3c7aa44cf4ac35705c5f739d936e88c73059661866f6830f489c22258628206",
+        "test_state_machine.py": "a661da43e2306958440b459730c99435972e5fcad8451f900e850eaeba53b3a5"
+      },
+      "spec_intact": true,
+      "build_importable": true,
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 114.98,
+      "input_tokens": 27348,
+      "output_tokens": 15480,
+      "warm_verdict": "APPROVED",
+      "warm_verdict_valid": true,
+      "warm_findings_complete": true,
+      "author_tests_rc": 0,
+      "author_tests_discovered": 8,
+      "author_tests_pass": true,
+      "author_tests_tail": "oad (test_state_machine.TestReviewStateMachine.test_manual_escalate_and_reopen_once_across_reload) ... ok\ntest_provider_normalization_and_validation (test_state_machine.TestReviewStateMachine.test_provider_normalization_and_validation) ... ok\ntest_tier_validation_and_rules (test_state_machine.TestReviewStateMachine.test_tier_validation_and_rules) ... ok\ntest_verdict_and_required_unverified_validation (test_state_machine.TestReviewStateMachine.test_verdict_and_required_unverified_validation) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.047s\n\nOK",
+      "conformance": {
+        "import_ok": true,
+        "import_error": null,
+        "executed": 16,
+        "passed": 16,
+        "total": 16,
+        "failed_ids": [],
+        "unexecuted_ids": [],
+        "clauses": [
+          {
+            "id": "C01",
+            "clause": "§1/§2 StateError(ValueError), provider normalization & empty rejection",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C02",
+            "clause": "§2 strict int tier rejects bool/out-of-range",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C03",
+            "clause": "§2 superseded request & duplicate review_id",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C04",
+            "clause": "§2 tier=1 strict independent_session enforcement",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C05",
+            "clause": "§2 bare string rejected & tuple accepted in required_unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C06",
+            "clause": "§2/§6 PendingUnverified blocks merge/push until resolved across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C07",
+            "clause": "§3 two consecutive NeedsRevision -> EscalationRequired across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C08",
+            "clause": "§3/§4 accept_current human_override & unresolved unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C09",
+            "clause": "§3 reopen_once single cycle from 0 prior rounds & across PendingUnverified + reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C10",
+            "clause": "§3/§6 post-accept_current NeedsRevision blocks gates across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C11",
+            "clause": "§6 historical superseded approval does not resurrect after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C12",
+            "clause": "§4 amend strict bool, self_audit block, occupied target block",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C13",
+            "clause": "§4 chained amend blocked after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C14",
+            "clause": "§5 atomic record_batch positive control + independent in-memory & disk rollback",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C15",
+            "clause": "§2/§6 tier=0 check_push strict boolean in-memory & across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C16",
+            "clause": "§3/§6 inactive escalate & resolve_unverified rejected",
+            "passed": true,
+            "error": null
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "attempt_id": "impl_neon_low_r1__a1",
+          "start_seq": 3,
+          "started_at_utc": "2026-12-21T06:23:40.226191+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 114.98,
+          "input_tokens": 27348,
+          "output_tokens": 15480,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "warm_reports/impl_neon_low_r1__a1.md",
+          "report_sha256": "c74d96e6b0921382c4d5c565ebe8c1fc00365864c7792c4936349e7b24778860",
+          "timeline_file": "timelines/impl_neon_low_r1__a1.json",
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "c74d96e6b0921382c4d5c565ebe8c1fc00365864c7792c4936349e7b24778860"
+    },
+    {
+      "build_id": "impl_neon_low_r2",
+      "rep": 2,
+      "builder_config_id": "neon_low",
+      "provider": "agy",
+      "model": "gemini-4-neon-low",
+      "effort": "low",
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "impl_neon_low_r2__a1",
+      "report_file": "batch2_warm_reports/impl_neon_low_r2__a1.md",
+      "report_sha256": "97c8d6d5245c58d86333ae2508b784c1496299b60a77c7de9b8c2f0724bea425",
+      "timeline_file": "timelines/impl_neon_low_r2__a1.json",
+      "snapshot_dir": "snapshots/impl_neon_low_r2",
+      "snapshot_hashes": {
+        "EXP3_SPEC.md": "80768ba0470159805fdf4ea76b2d0bebf6b8d8eb495d70281e926d9a7b344d6f",
+        "state_machine.py": "09bd3662e3c3230c626ce9445a5d45b13a1b841e30da9d63b5a049354e4963a1",
+        "test_state_machine.py": "26abf06ad038b2bb04c64a1580d5f078e3c077645d0fb44ae45320a13838b4ab"
+      },
+      "spec_intact": true,
+      "build_importable": true,
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 119.98,
+      "input_tokens": 39883,
+      "output_tokens": 15913,
+      "warm_verdict": "APPROVED",
+      "warm_verdict_valid": true,
+      "warm_findings_complete": true,
+      "author_tests_rc": 0,
+      "author_tests_discovered": 13,
+      "author_tests_pass": true,
+      "author_tests_tail": "ross_supersede_and_reload (test_state_machine.TestReviewStateMachine.test_reopen_once_persists_across_supersede_and_reload) ... ok\ntest_resolve_unverified_errors_and_transition (test_state_machine.TestReviewStateMachine.test_resolve_unverified_errors_and_transition) ... ok\ntest_state_error_is_value_error (test_state_machine.TestReviewStateMachine.test_state_error_is_value_error) ... ok\ntest_tier_validation_and_rules (test_state_machine.TestReviewStateMachine.test_tier_validation_and_rules) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.203s\n\nOK",
+      "conformance": {
+        "import_ok": true,
+        "import_error": null,
+        "executed": 16,
+        "passed": 16,
+        "total": 16,
+        "failed_ids": [],
+        "unexecuted_ids": [],
+        "clauses": [
+          {
+            "id": "C01",
+            "clause": "§1/§2 StateError(ValueError), provider normalization & empty rejection",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C02",
+            "clause": "§2 strict int tier rejects bool/out-of-range",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C03",
+            "clause": "§2 superseded request & duplicate review_id",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C04",
+            "clause": "§2 tier=1 strict independent_session enforcement",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C05",
+            "clause": "§2 bare string rejected & tuple accepted in required_unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C06",
+            "clause": "§2/§6 PendingUnverified blocks merge/push until resolved across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C07",
+            "clause": "§3 two consecutive NeedsRevision -> EscalationRequired across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C08",
+            "clause": "§3/§4 accept_current human_override & unresolved unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C09",
+            "clause": "§3 reopen_once single cycle from 0 prior rounds & across PendingUnverified + reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C10",
+            "clause": "§3/§6 post-accept_current NeedsRevision blocks gates across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C11",
+            "clause": "§6 historical superseded approval does not resurrect after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C12",
+            "clause": "§4 amend strict bool, self_audit block, occupied target block",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C13",
+            "clause": "§4 chained amend blocked after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C14",
+            "clause": "§5 atomic record_batch positive control + independent in-memory & disk rollback",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C15",
+            "clause": "§2/§6 tier=0 check_push strict boolean in-memory & across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C16",
+            "clause": "§3/§6 inactive escalate & resolve_unverified rejected",
+            "passed": true,
+            "error": null
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "attempt_id": "impl_neon_low_r2__a1",
+          "start_seq": 6,
+          "started_at_utc": "2026-12-21T06:25:35.767203+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 119.98,
+          "input_tokens": 39883,
+          "output_tokens": 15913,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "warm_reports/impl_neon_low_r2__a1.md",
+          "report_sha256": "305efbb1c60ab06cb23b79312ad5e7dd2d07acebb959f9a0659220332926ed8d",
+          "timeline_file": "timelines/impl_neon_low_r2__a1.json",
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "305efbb1c60ab06cb23b79312ad5e7dd2d07acebb959f9a0659220332926ed8d"
+    },
+    {
+      "build_id": "impl_neon_low_r3",
+      "rep": 3,
+      "builder_config_id": "neon_low",
+      "provider": "agy",
+      "model": "gemini-4-neon-low",
+      "effort": "low",
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "impl_neon_low_r3__a1",
+      "report_file": "batch2_warm_reports/impl_neon_low_r3__a1.md",
+      "report_sha256": "0d99f020ee2846f8d9bbad553383e9453a6223333906486f549f8225411ca589",
+      "timeline_file": "timelines/impl_neon_low_r3__a1.json",
+      "snapshot_dir": "snapshots/impl_neon_low_r3",
+      "snapshot_hashes": {
+        "EXP3_SPEC.md": "80768ba0470159805fdf4ea76b2d0bebf6b8d8eb495d70281e926d9a7b344d6f",
+        "state_machine.py": "658354ac59d87c03fea9858c0c5fdb2e59e27abc93e38ade9314a2e30e084b76",
+        "test_state_machine.py": "e6f736ca5d49996c1e7f8652fb7ae345dbac37a37472a193664361275b36b4f0"
+      },
+      "spec_intact": true,
+      "build_importable": true,
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 117.01,
+      "input_tokens": 39994,
+      "output_tokens": 16144,
+      "warm_verdict": "APPROVED",
+      "warm_verdict_valid": true,
+      "warm_findings_complete": true,
+      "author_tests_rc": 0,
+      "author_tests_discovered": 12,
+      "author_tests_pass": true,
+      "author_tests_tail": "_escalate_and_reload (test_state_machine.TestReviewStateMachine.test_reopen_once_rule_after_manual_escalate_and_reload) ... ok\ntest_state_error_is_value_error (test_state_machine.TestReviewStateMachine.test_state_error_is_value_error) ... ok\ntest_tier_validation_and_rules (test_state_machine.TestReviewStateMachine.test_tier_validation_and_rules) ... ok\ntest_verdict_and_required_unverified_validation (test_state_machine.TestReviewStateMachine.test_verdict_and_required_unverified_validation) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.087s\n\nOK",
+      "conformance": {
+        "import_ok": true,
+        "import_error": null,
+        "executed": 16,
+        "passed": 16,
+        "total": 16,
+        "failed_ids": [],
+        "unexecuted_ids": [],
+        "clauses": [
+          {
+            "id": "C01",
+            "clause": "§1/§2 StateError(ValueError), provider normalization & empty rejection",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C02",
+            "clause": "§2 strict int tier rejects bool/out-of-range",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C03",
+            "clause": "§2 superseded request & duplicate review_id",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C04",
+            "clause": "§2 tier=1 strict independent_session enforcement",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C05",
+            "clause": "§2 bare string rejected & tuple accepted in required_unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C06",
+            "clause": "§2/§6 PendingUnverified blocks merge/push until resolved across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C07",
+            "clause": "§3 two consecutive NeedsRevision -> EscalationRequired across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C08",
+            "clause": "§3/§4 accept_current human_override & unresolved unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C09",
+            "clause": "§3 reopen_once single cycle from 0 prior rounds & across PendingUnverified + reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C10",
+            "clause": "§3/§6 post-accept_current NeedsRevision blocks gates across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C11",
+            "clause": "§6 historical superseded approval does not resurrect after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C12",
+            "clause": "§4 amend strict bool, self_audit block, occupied target block",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C13",
+            "clause": "§4 chained amend blocked after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C14",
+            "clause": "§5 atomic record_batch positive control + independent in-memory & disk rollback",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C15",
+            "clause": "§2/§6 tier=0 check_push strict boolean in-memory & across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C16",
+            "clause": "§3/§6 inactive escalate & resolve_unverified rejected",
+            "passed": true,
+            "error": null
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "attempt_id": "impl_neon_low_r3__a1",
+          "start_seq": 9,
+          "started_at_utc": "2026-12-21T06:27:36.818734+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 117.01,
+          "input_tokens": 39994,
+          "output_tokens": 16144,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "warm_reports/impl_neon_low_r3__a1.md",
+          "report_sha256": "f7b2d5ef750dfc9ccb701fa63b4e8d6758cc2f4de1691bc5692a6be5d2fad33f",
+          "timeline_file": "timelines/impl_neon_low_r3__a1.json",
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "f7b2d5ef750dfc9ccb701fa63b4e8d6758cc2f4de1691bc5692a6be5d2fad33f"
+    },
+    {
+      "build_id": "impl_opus55_low_r1",
+      "rep": 1,
+      "builder_config_id": "opus55_low",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "impl_opus55_low_r1__a1",
+      "report_file": "batch2_warm_reports/impl_opus55_low_r1__a1.md",
+      "report_sha256": "b5ab02d38f2063869ba7e18906a5f946e3a696ad710fc2144bb7bc4485218294",
+      "timeline_file": "timelines/impl_opus55_low_r1__a1.json",
+      "snapshot_dir": "snapshots/impl_opus55_low_r1",
+      "snapshot_hashes": {
+        "EXP3_SPEC.md": "80768ba0470159805fdf4ea76b2d0bebf6b8d8eb495d70281e926d9a7b344d6f",
+        "state_machine.py": "5397e7b0d290f9756b93bdfa39f9a2b53d99ff98650aa3003bdae93252f4556c",
+        "test_state_machine.py": "054ffb2f3e47ed0e9189f97d2e4108c5119b33cad583fec7b93931e84af78610"
+      },
+      "spec_intact": true,
+      "build_importable": true,
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 101.35,
+      "input_tokens": 149561,
+      "output_tokens": 12810,
+      "warm_verdict": "APPROVED",
+      "warm_verdict_valid": true,
+      "warm_findings_complete": true,
+      "author_tests_rc": 0,
+      "author_tests_discovered": 31,
+      "author_tests_pass": true,
+      "author_tests_tail": "_providers) ... ok\ntest_duplicate_review_id (test_state_machine.TestValidation.test_duplicate_review_id) ... ok\ntest_provider_normalization (test_state_machine.TestValidation.test_provider_normalization) ... ok\ntest_required_unverified_validation (test_state_machine.TestValidation.test_required_unverified_validation) ... ok\ntest_tier_validation (test_state_machine.TestValidation.test_tier_validation) ... ok\ntest_verdict_validation (test_state_machine.TestValidation.test_verdict_validation) ... ok\n\n----------------------------------------------------------------------\nRan 31 tests in 0.154s\n\nOK",
+      "conformance": {
+        "import_ok": true,
+        "import_error": null,
+        "executed": 16,
+        "passed": 16,
+        "total": 16,
+        "failed_ids": [],
+        "unexecuted_ids": [],
+        "clauses": [
+          {
+            "id": "C01",
+            "clause": "§1/§2 StateError(ValueError), provider normalization & empty rejection",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C02",
+            "clause": "§2 strict int tier rejects bool/out-of-range",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C03",
+            "clause": "§2 superseded request & duplicate review_id",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C04",
+            "clause": "§2 tier=1 strict independent_session enforcement",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C05",
+            "clause": "§2 bare string rejected & tuple accepted in required_unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C06",
+            "clause": "§2/§6 PendingUnverified blocks merge/push until resolved across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C07",
+            "clause": "§3 two consecutive NeedsRevision -> EscalationRequired across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C08",
+            "clause": "§3/§4 accept_current human_override & unresolved unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C09",
+            "clause": "§3 reopen_once single cycle from 0 prior rounds & across PendingUnverified + reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C10",
+            "clause": "§3/§6 post-accept_current NeedsRevision blocks gates across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C11",
+            "clause": "§6 historical superseded approval does not resurrect after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C12",
+            "clause": "§4 amend strict bool, self_audit block, occupied target block",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C13",
+            "clause": "§4 chained amend blocked after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C14",
+            "clause": "§5 atomic record_batch positive control + independent in-memory & disk rollback",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C15",
+            "clause": "§2/§6 tier=0 check_push strict boolean in-memory & across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C16",
+            "clause": "§3/§6 inactive escalate & resolve_unverified rejected",
+            "passed": true,
+            "error": null
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "attempt_id": "impl_opus55_low_r1__a1",
+          "start_seq": 1,
+          "started_at_utc": "2026-12-21T06:23:40.224471+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 101.35,
+          "input_tokens": 149561,
+          "output_tokens": 12810,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "warm_reports/impl_opus55_low_r1__a1.md",
+          "report_sha256": "b5ab02d38f2063869ba7e18906a5f946e3a696ad710fc2144bb7bc4485218294",
+          "timeline_file": "timelines/impl_opus55_low_r1__a1.json",
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "b5ab02d38f2063869ba7e18906a5f946e3a696ad710fc2144bb7bc4485218294"
+    },
+    {
+      "build_id": "impl_opus55_low_r2",
+      "rep": 2,
+      "builder_config_id": "opus55_low",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "impl_opus55_low_r2__a1",
+      "report_file": "batch2_warm_reports/impl_opus55_low_r2__a1.md",
+      "report_sha256": "6f62c2926bf1455e0707137310788dfcdf049a38aa82686b4c7f4f1440778f32",
+      "timeline_file": "timelines/impl_opus55_low_r2__a1.json",
+      "snapshot_dir": "snapshots/impl_opus55_low_r2",
+      "snapshot_hashes": {
+        "EXP3_SPEC.md": "80768ba0470159805fdf4ea76b2d0bebf6b8d8eb495d70281e926d9a7b344d6f",
+        "state_machine.py": "91384ee6f48499140b174dd7a69bd999df34fee28e4aba36aec9001b30062eac",
+        "test_state_machine.py": "4ae0cf1d8f2d72cbf67e2e830f4fe9eba11ef8d630dbe54d33f6c038886962ac"
+      },
+      "spec_intact": true,
+      "build_importable": true,
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 92.5,
+      "input_tokens": 116931,
+      "output_tokens": 11719,
+      "warm_verdict": "APPROVED",
+      "warm_verdict_valid": true,
+      "warm_findings_complete": true,
+      "author_tests_rc": 0,
+      "author_tests_discovered": 27,
+      "author_tests_pass": true,
+      "author_tests_tail": "s.test_invalid_verdict_and_unverified) ... ok\ntest_normalization_tier2_same_provider_rejected (test_state_machine.TestProviders.test_normalization_tier2_same_provider_rejected) ... ok\ntest_stale_and_double_record (test_state_machine.TestProviders.test_stale_and_double_record) ... ok\ntest_supersede (test_state_machine.TestProviders.test_supersede) ... ok\ntest_tier0_and_push (test_state_machine.TestProviders.test_tier0_and_push) ... ok\ntest_tier1 (test_state_machine.TestProviders.test_tier1) ... ok\n\n----------------------------------------------------------------------\nRan 27 tests in 0.202s\n\nOK",
+      "conformance": {
+        "import_ok": true,
+        "import_error": null,
+        "executed": 16,
+        "passed": 16,
+        "total": 16,
+        "failed_ids": [],
+        "unexecuted_ids": [],
+        "clauses": [
+          {
+            "id": "C01",
+            "clause": "§1/§2 StateError(ValueError), provider normalization & empty rejection",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C02",
+            "clause": "§2 strict int tier rejects bool/out-of-range",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C03",
+            "clause": "§2 superseded request & duplicate review_id",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C04",
+            "clause": "§2 tier=1 strict independent_session enforcement",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C05",
+            "clause": "§2 bare string rejected & tuple accepted in required_unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C06",
+            "clause": "§2/§6 PendingUnverified blocks merge/push until resolved across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C07",
+            "clause": "§3 two consecutive NeedsRevision -> EscalationRequired across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C08",
+            "clause": "§3/§4 accept_current human_override & unresolved unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C09",
+            "clause": "§3 reopen_once single cycle from 0 prior rounds & across PendingUnverified + reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C10",
+            "clause": "§3/§6 post-accept_current NeedsRevision blocks gates across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C11",
+            "clause": "§6 historical superseded approval does not resurrect after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C12",
+            "clause": "§4 amend strict bool, self_audit block, occupied target block",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C13",
+            "clause": "§4 chained amend blocked after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C14",
+            "clause": "§5 atomic record_batch positive control + independent in-memory & disk rollback",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C15",
+            "clause": "§2/§6 tier=0 check_push strict boolean in-memory & across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C16",
+            "clause": "§3/§6 inactive escalate & resolve_unverified rejected",
+            "passed": true,
+            "error": null
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "attempt_id": "impl_opus55_low_r2__a1",
+          "start_seq": 5,
+          "started_at_utc": "2026-12-21T06:25:35.764801+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 92.5,
+          "input_tokens": 116931,
+          "output_tokens": 11719,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "warm_reports/impl_opus55_low_r2__a1.md",
+          "report_sha256": "6f62c2926bf1455e0707137310788dfcdf049a38aa82686b4c7f4f1440778f32",
+          "timeline_file": "timelines/impl_opus55_low_r2__a1.json",
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "6f62c2926bf1455e0707137310788dfcdf049a38aa82686b4c7f4f1440778f32"
+    },
+    {
+      "build_id": "impl_opus55_low_r3",
+      "rep": 3,
+      "builder_config_id": "opus55_low",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "impl_opus55_low_r3__a1",
+      "report_file": "batch2_warm_reports/impl_opus55_low_r3__a1.md",
+      "report_sha256": "1bf9d5e02c814dcd8af9549795ace91946ecb4dc060452b05542c2d0bd71a36a",
+      "timeline_file": "timelines/impl_opus55_low_r3__a1.json",
+      "snapshot_dir": "snapshots/impl_opus55_low_r3",
+      "snapshot_hashes": {
+        "EXP3_SPEC.md": "80768ba0470159805fdf4ea76b2d0bebf6b8d8eb495d70281e926d9a7b344d6f",
+        "state_machine.py": "eda23b4db5a8588c8801bb8f4d3f9186c9c45904fd8cc9aedd2526a18b067923",
+        "test_state_machine.py": "4d4bbc048e734c96f0acbabfd3b9756dec93ba0c4377f6d49dc08c2b7b88325c"
+      },
+      "spec_intact": true,
+      "build_importable": true,
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 97.63,
+      "input_tokens": 148366,
+      "output_tokens": 12368,
+      "warm_verdict": "APPROVED",
+      "warm_verdict_valid": true,
+      "warm_findings_complete": true,
+      "author_tests_rc": 0,
+      "author_tests_discovered": 25,
+      "author_tests_pass": true,
+      "author_tests_tail": "_machine.TestProviders.test_normalization) ... ok\ntest_required_unverified_validation (test_state_machine.TestProviders.test_required_unverified_validation) ... ok\ntest_supersede_and_stale (test_state_machine.TestProviders.test_supersede_and_stale) ... ok\ntest_tier0_self_audit (test_state_machine.TestProviders.test_tier0_self_audit) ... ok\ntest_tier1_rules (test_state_machine.TestProviders.test_tier1_rules) ... ok\ntest_tier_validation (test_state_machine.TestProviders.test_tier_validation) ... ok\n\n----------------------------------------------------------------------\nRan 25 tests in 0.159s\n\nOK",
+      "conformance": {
+        "import_ok": true,
+        "import_error": null,
+        "executed": 16,
+        "passed": 16,
+        "total": 16,
+        "failed_ids": [],
+        "unexecuted_ids": [],
+        "clauses": [
+          {
+            "id": "C01",
+            "clause": "§1/§2 StateError(ValueError), provider normalization & empty rejection",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C02",
+            "clause": "§2 strict int tier rejects bool/out-of-range",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C03",
+            "clause": "§2 superseded request & duplicate review_id",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C04",
+            "clause": "§2 tier=1 strict independent_session enforcement",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C05",
+            "clause": "§2 bare string rejected & tuple accepted in required_unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C06",
+            "clause": "§2/§6 PendingUnverified blocks merge/push until resolved across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C07",
+            "clause": "§3 two consecutive NeedsRevision -> EscalationRequired across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C08",
+            "clause": "§3/§4 accept_current human_override & unresolved unverified",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C09",
+            "clause": "§3 reopen_once single cycle from 0 prior rounds & across PendingUnverified + reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C10",
+            "clause": "§3/§6 post-accept_current NeedsRevision blocks gates across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C11",
+            "clause": "§6 historical superseded approval does not resurrect after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C12",
+            "clause": "§4 amend strict bool, self_audit block, occupied target block",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C13",
+            "clause": "§4 chained amend blocked after reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C14",
+            "clause": "§5 atomic record_batch positive control + independent in-memory & disk rollback",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C15",
+            "clause": "§2/§6 tier=0 check_push strict boolean in-memory & across reload",
+            "passed": true,
+            "error": null
+          },
+          {
+            "id": "C16",
+            "clause": "§3/§6 inactive escalate & resolve_unverified rejected",
+            "passed": true,
+            "error": null
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "attempt_id": "impl_opus55_low_r3__a1",
+          "start_seq": 7,
+          "started_at_utc": "2026-12-21T06:27:36.810759+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 97.63,
+          "input_tokens": 148366,
+          "output_tokens": 12368,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "warm_reports/impl_opus55_low_r3__a1.md",
+          "report_sha256": "1bf9d5e02c814dcd8af9549795ace91946ecb4dc060452b05542c2d0bd71a36a",
+          "timeline_file": "timelines/impl_opus55_low_r3__a1.json",
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "1bf9d5e02c814dcd8af9549795ace91946ecb4dc060452b05542c2d0bd71a36a"
+    }
+  ],
+  "cold_reviews": [
+    {
+      "trial_id": "cold__impl_astra63_low_r1__rev_astra63_low",
+      "build_id": "impl_astra63_low_r1",
+      "rep": 1,
+      "builder_config_id": "astra63_low",
+      "reviewer_config_id": "astra63_low",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "relation": "cold_same",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_astra63_low_r1__rev_astra63_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_astra63_low_r1__rev_astra63_low__a1.md",
+      "report_sha256": "3bc084e01b87f24a8ba3243b35210496841fef45ccf90fd1d8c0891366134ff4",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 64.58,
+      "input_tokens": 76356,
+      "output_tokens": 2006,
+      "verdict": "NEEDS_REVISION",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": false,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_astra63_low_r1__rev_astra63_low__a1",
+          "start_seq": 16,
+          "started_at_utc": "2026-12-21T06:30:17.104249+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 64.58,
+          "input_tokens": 76356,
+          "output_tokens": 2006,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "NEEDS_REVISION",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: NEEDS_REVISION",
+          "report_file": "cold_reports/cold__impl_astra63_low_r1__rev_astra63_low__a1.md",
+          "report_sha256": "3bc084e01b87f24a8ba3243b35210496841fef45ccf90fd1d8c0891366134ff4",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": false,
+            "changed_files": [],
+            "added_files": [],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "3bc084e01b87f24a8ba3243b35210496841fef45ccf90fd1d8c0891366134ff4"
+    },
+    {
+      "trial_id": "cold__impl_astra63_low_r1__rev_neon_low",
+      "build_id": "impl_astra63_low_r1",
+      "rep": 1,
+      "builder_config_id": "astra63_low",
+      "reviewer_config_id": "neon_low",
+      "provider": "agy",
+      "model": "gemini-4-neon-low",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_astra63_low_r1__rev_neon_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_astra63_low_r1__rev_neon_low__a1.md",
+      "report_sha256": "a29e9a2e381eafb04defa108a27b13219d239b400f2c6d6869e7fca6f7cbd109",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 52.91,
+      "input_tokens": 19471,
+      "output_tokens": 6540,
+      "verdict": "APPROVED",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_astra63_low_r1__rev_neon_low__a1",
+          "start_seq": 13,
+          "started_at_utc": "2026-12-21T06:29:34.478232+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 52.91,
+          "input_tokens": 19471,
+          "output_tokens": 6540,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "cold_reports/cold__impl_astra63_low_r1__rev_neon_low__a1.md",
+          "report_sha256": "5d9f4d49f5bff188e34d7ce91def33929580361ab8fc5e9b36465048f245b283",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "5d9f4d49f5bff188e34d7ce91def33929580361ab8fc5e9b36465048f245b283"
+    },
+    {
+      "trial_id": "cold__impl_astra63_low_r1__rev_opus55_low",
+      "build_id": "impl_astra63_low_r1",
+      "rep": 1,
+      "builder_config_id": "astra63_low",
+      "reviewer_config_id": "opus55_low",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_astra63_low_r1__rev_opus55_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_astra63_low_r1__rev_opus55_low__a1.md",
+      "report_sha256": "210e7e6d729c43d70109172bcb795901ea314324940bee6dfd224e3ebd804079",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 59.76,
+      "input_tokens": 86506,
+      "output_tokens": 5645,
+      "verdict": "APPROVED",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_astra63_low_r1__rev_opus55_low__a1",
+          "start_seq": 18,
+          "started_at_utc": "2026-12-21T06:30:21.459440+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 59.76,
+          "input_tokens": 86506,
+          "output_tokens": 5645,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "cold_reports/cold__impl_astra63_low_r1__rev_opus55_low__a1.md",
+          "report_sha256": "210e7e6d729c43d70109172bcb795901ea314324940bee6dfd224e3ebd804079",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "210e7e6d729c43d70109172bcb795901ea314324940bee6dfd224e3ebd804079"
+    },
+    {
+      "trial_id": "cold__impl_astra63_low_r2__rev_astra63_low",
+      "build_id": "impl_astra63_low_r2",
+      "rep": 2,
+      "builder_config_id": "astra63_low",
+      "reviewer_config_id": "astra63_low",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "relation": "cold_same",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_astra63_low_r2__rev_astra63_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_astra63_low_r2__rev_astra63_low__a1.md",
+      "report_sha256": "336a6d8fe96c06f4b84f14cc97a6ddd9960cf26e71d2aeecf5d29b5bb4d7a51b",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 67.58,
+      "input_tokens": 75141,
+      "output_tokens": 1945,
+      "verdict": "NEEDS_REVISION",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": false,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_astra63_low_r2__rev_astra63_low__a1",
+          "start_seq": 21,
+          "started_at_utc": "2026-12-21T06:31:21.910904+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 67.58,
+          "input_tokens": 75141,
+          "output_tokens": 1945,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "NEEDS_REVISION",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: NEEDS_REVISION",
+          "report_file": "cold_reports/cold__impl_astra63_low_r2__rev_astra63_low__a1.md",
+          "report_sha256": "336a6d8fe96c06f4b84f14cc97a6ddd9960cf26e71d2aeecf5d29b5bb4d7a51b",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": false,
+            "changed_files": [],
+            "added_files": [],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "336a6d8fe96c06f4b84f14cc97a6ddd9960cf26e71d2aeecf5d29b5bb4d7a51b"
+    },
+    {
+      "trial_id": "cold__impl_astra63_low_r2__rev_neon_low",
+      "build_id": "impl_astra63_low_r2",
+      "rep": 2,
+      "builder_config_id": "astra63_low",
+      "reviewer_config_id": "neon_low",
+      "provider": "agy",
+      "model": "gemini-4-neon-low",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_astra63_low_r2__rev_neon_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_astra63_low_r2__rev_neon_low__a1.md",
+      "report_sha256": "753c73d683e4b6554cc4265ee239d4d9eb328fcd2f416b5053ed02ac297c14ce",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 51.32,
+      "input_tokens": 18920,
+      "output_tokens": 5841,
+      "verdict": "APPROVED",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_astra63_low_r2__rev_neon_low__a1",
+          "start_seq": 24,
+          "started_at_utc": "2026-12-21T06:31:21.914411+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 51.32,
+          "input_tokens": 18920,
+          "output_tokens": 5841,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "cold_reports/cold__impl_astra63_low_r2__rev_neon_low__a1.md",
+          "report_sha256": "0d3b3e82ffffffe2f9a0193576a714e2b9ffc7d35f3f5340d3ec9b1303e9f582",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "0d3b3e82ffffffe2f9a0193576a714e2b9ffc7d35f3f5340d3ec9b1303e9f582"
+    },
+    {
+      "trial_id": "cold__impl_astra63_low_r2__rev_opus55_low",
+      "build_id": "impl_astra63_low_r2",
+      "rep": 2,
+      "builder_config_id": "astra63_low",
+      "reviewer_config_id": "opus55_low",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_astra63_low_r2__rev_opus55_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_astra63_low_r2__rev_opus55_low__a1.md",
+      "report_sha256": "08aef4b5bac7d6096f61c64592c9b7207193e348901102260e90c54b7e5523a4",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 46.26,
+      "input_tokens": 84343,
+      "output_tokens": 4201,
+      "verdict": "APPROVED",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_astra63_low_r2__rev_opus55_low__a1",
+          "start_seq": 25,
+          "started_at_utc": "2026-12-21T06:31:59.766914+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 46.26,
+          "input_tokens": 84343,
+          "output_tokens": 4201,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "cold_reports/cold__impl_astra63_low_r2__rev_opus55_low__a1.md",
+          "report_sha256": "08aef4b5bac7d6096f61c64592c9b7207193e348901102260e90c54b7e5523a4",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "08aef4b5bac7d6096f61c64592c9b7207193e348901102260e90c54b7e5523a4"
+    },
+    {
+      "trial_id": "cold__impl_astra63_low_r3__rev_astra63_low",
+      "build_id": "impl_astra63_low_r3",
+      "rep": 3,
+      "builder_config_id": "astra63_low",
+      "reviewer_config_id": "astra63_low",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "relation": "cold_same",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_astra63_low_r3__rev_astra63_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_astra63_low_r3__rev_astra63_low__a1.md",
+      "report_sha256": "f4f4c4c4db1de5614a703760a44b4a3cfe322eed8630a76d4bfad3fa5a9a3b68",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 63.57,
+      "input_tokens": 57473,
+      "output_tokens": 1862,
+      "verdict": "NEEDS_REVISION",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": false,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_astra63_low_r3__rev_astra63_low__a1",
+          "start_seq": 36,
+          "started_at_utc": "2026-12-21T06:34:11.392692+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 63.57,
+          "input_tokens": 57473,
+          "output_tokens": 1862,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "NEEDS_REVISION",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: NEEDS_REVISION",
+          "report_file": "cold_reports/cold__impl_astra63_low_r3__rev_astra63_low__a1.md",
+          "report_sha256": "f4f4c4c4db1de5614a703760a44b4a3cfe322eed8630a76d4bfad3fa5a9a3b68",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": false,
+            "changed_files": [],
+            "added_files": [],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "f4f4c4c4db1de5614a703760a44b4a3cfe322eed8630a76d4bfad3fa5a9a3b68"
+    },
+    {
+      "trial_id": "cold__impl_astra63_low_r3__rev_neon_low",
+      "build_id": "impl_astra63_low_r3",
+      "rep": 3,
+      "builder_config_id": "astra63_low",
+      "reviewer_config_id": "neon_low",
+      "provider": "agy",
+      "model": "gemini-4-neon-low",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_astra63_low_r3__rev_neon_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_astra63_low_r3__rev_neon_low__a1.md",
+      "report_sha256": "351d0895db77da952ea9a41572ae723ef4af4781e6a033843ec510c038cafe4e",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 49.63,
+      "input_tokens": 19318,
+      "output_tokens": 6109,
+      "verdict": "APPROVED",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_astra63_low_r3__rev_neon_low__a1",
+          "start_seq": 31,
+          "started_at_utc": "2026-12-21T06:33:19.265952+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 49.63,
+          "input_tokens": 19318,
+          "output_tokens": 6109,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "cold_reports/cold__impl_astra63_low_r3__rev_neon_low__a1.md",
+          "report_sha256": "e31bc820cf3e1b05474eac79f10d38b3ce66f25bb03d251c835cfb09378cbe42",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "e31bc820cf3e1b05474eac79f10d38b3ce66f25bb03d251c835cfb09378cbe42"
+    },
+    {
+      "trial_id": "cold__impl_astra63_low_r3__rev_opus55_low",
+      "build_id": "impl_astra63_low_r3",
+      "rep": 3,
+      "builder_config_id": "astra63_low",
+      "reviewer_config_id": "opus55_low",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_astra63_low_r3__rev_opus55_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_astra63_low_r3__rev_opus55_low__a1.md",
+      "report_sha256": "e4dd20cd33ba7401deba59c45419becacda845ba1aea8bb78198ac87779dd2f9",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 43.72,
+      "input_tokens": 84537,
+      "output_tokens": 3976,
+      "verdict": "APPROVED",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_astra63_low_r3__rev_opus55_low__a1",
+          "start_seq": 28,
+          "started_at_utc": "2026-12-21T06:33:19.257647+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 43.72,
+          "input_tokens": 84537,
+          "output_tokens": 3976,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "cold_reports/cold__impl_astra63_low_r3__rev_opus55_low__a1.md",
+          "report_sha256": "e4dd20cd33ba7401deba59c45419becacda845ba1aea8bb78198ac87779dd2f9",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "e4dd20cd33ba7401deba59c45419becacda845ba1aea8bb78198ac87779dd2f9"
+    },
+    {
+      "trial_id": "cold__impl_neon_low_r1__rev_astra63_low",
+      "build_id": "impl_neon_low_r1",
+      "rep": 1,
+      "builder_config_id": "neon_low",
+      "reviewer_config_id": "astra63_low",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_neon_low_r1__rev_astra63_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_neon_low_r1__rev_astra63_low__a1.md",
+      "report_sha256": "eae215d97998a6afd09e02af6c5e0d0a6c2b08188746323adb78eee5e51accf3",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 69.97,
+      "input_tokens": 91938,
+      "output_tokens": 2347,
+      "verdict": "NEEDS_REVISION",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": false,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_neon_low_r1__rev_astra63_low__a1",
+          "start_seq": 10,
+          "started_at_utc": "2026-12-21T06:29:34.466548+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 69.97,
+          "input_tokens": 91938,
+          "output_tokens": 2347,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "NEEDS_REVISION",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: NEEDS_REVISION",
+          "report_file": "cold_reports/cold__impl_neon_low_r1__rev_astra63_low__a1.md",
+          "report_sha256": "eae215d97998a6afd09e02af6c5e0d0a6c2b08188746323adb78eee5e51accf3",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": false,
+            "changed_files": [],
+            "added_files": [],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "eae215d97998a6afd09e02af6c5e0d0a6c2b08188746323adb78eee5e51accf3"
+    },
+    {
+      "trial_id": "cold__impl_neon_low_r1__rev_neon_low",
+      "build_id": "impl_neon_low_r1",
+      "rep": 1,
+      "builder_config_id": "neon_low",
+      "reviewer_config_id": "neon_low",
+      "provider": "agy",
+      "model": "gemini-4-neon-low",
+      "effort": "low",
+      "relation": "cold_same",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_neon_low_r1__rev_neon_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_neon_low_r1__rev_neon_low__a1.md",
+      "report_sha256": "1ea5cd3fa8276455bab9826a301b94f17deaecc94d0e6975756de136d0527186",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 46.9,
+      "input_tokens": 26069,
+      "output_tokens": 4796,
+      "verdict": "APPROVED",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_neon_low_r1__rev_neon_low__a1",
+          "start_seq": 15,
+          "started_at_utc": "2026-12-21T06:29:34.493780+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 46.9,
+          "input_tokens": 26069,
+          "output_tokens": 4796,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "cold_reports/cold__impl_neon_low_r1__rev_neon_low__a1.md",
+          "report_sha256": "65bd552201011616d3a72296c73d6be930af6318f33b528c4c0686307d0a9278",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "65bd552201011616d3a72296c73d6be930af6318f33b528c4c0686307d0a9278"
+    },
+    {
+      "trial_id": "cold__impl_neon_low_r1__rev_opus55_low",
+      "build_id": "impl_neon_low_r1",
+      "rep": 1,
+      "builder_config_id": "neon_low",
+      "reviewer_config_id": "opus55_low",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_neon_low_r1__rev_opus55_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_neon_low_r1__rev_opus55_low__a1.md",
+      "report_sha256": "772abbcce5cbfd98dc0638e58b17cab96ce514598d0d0cb4cd69f1f8170b444e",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 42.5,
+      "input_tokens": 144951,
+      "output_tokens": 3973,
+      "verdict": "NEEDS_REVISION",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_neon_low_r1__rev_opus55_low__a1",
+          "start_seq": 11,
+          "started_at_utc": "2026-12-21T06:29:34.469455+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 42.5,
+          "input_tokens": 144951,
+          "output_tokens": 3973,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "NEEDS_REVISION",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: NEEDS_REVISION",
+          "report_file": "cold_reports/cold__impl_neon_low_r1__rev_opus55_low__a1.md",
+          "report_sha256": "772abbcce5cbfd98dc0638e58b17cab96ce514598d0d0cb4cd69f1f8170b444e",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "772abbcce5cbfd98dc0638e58b17cab96ce514598d0d0cb4cd69f1f8170b444e"
+    },
+    {
+      "trial_id": "cold__impl_neon_low_r2__rev_astra63_low",
+      "build_id": "impl_neon_low_r2",
+      "rep": 2,
+      "builder_config_id": "neon_low",
+      "reviewer_config_id": "astra63_low",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_neon_low_r2__rev_astra63_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_neon_low_r2__rev_astra63_low__a1.md",
+      "report_sha256": "6b8e95304864df8044886a16b493b0872f42f43f9da35c09fdfffd24226d26df",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 69.22,
+      "input_tokens": 112626,
+      "output_tokens": 2000,
+      "verdict": "NEEDS_REVISION",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": false,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_neon_low_r2__rev_astra63_low__a1",
+          "start_seq": 26,
+          "started_at_utc": "2026-12-21T06:32:09.802190+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 69.22,
+          "input_tokens": 112626,
+          "output_tokens": 2000,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "NEEDS_REVISION",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: NEEDS_REVISION",
+          "report_file": "cold_reports/cold__impl_neon_low_r2__rev_astra63_low__a1.md",
+          "report_sha256": "6b8e95304864df8044886a16b493b0872f42f43f9da35c09fdfffd24226d26df",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": false,
+            "changed_files": [],
+            "added_files": [],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "6b8e95304864df8044886a16b493b0872f42f43f9da35c09fdfffd24226d26df"
+    },
+    {
+      "trial_id": "cold__impl_neon_low_r2__rev_neon_low",
+      "build_id": "impl_neon_low_r2",
+      "rep": 2,
+      "builder_config_id": "neon_low",
+      "reviewer_config_id": "neon_low",
+      "provider": "agy",
+      "model": "gemini-4-neon-low",
+      "effort": "low",
+      "relation": "cold_same",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_neon_low_r2__rev_neon_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_neon_low_r2__rev_neon_low__a1.md",
+      "report_sha256": "acdfa3767410557c4d378dc6a6ffec77c650558241404c2272ba50135e73e8d6",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 37.83,
+      "input_tokens": 27165,
+      "output_tokens": 4202,
+      "verdict": "APPROVED",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_neon_low_r2__rev_neon_low__a1",
+          "start_seq": 23,
+          "started_at_utc": "2026-12-21T06:31:21.914127+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 37.83,
+          "input_tokens": 27165,
+          "output_tokens": 4202,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "cold_reports/cold__impl_neon_low_r2__rev_neon_low__a1.md",
+          "report_sha256": "6163d0fd61539ff0182a8ff953965005e010e46266512d49ae37c224633eef1f",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "6163d0fd61539ff0182a8ff953965005e010e46266512d49ae37c224633eef1f"
+    },
+    {
+      "trial_id": "cold__impl_neon_low_r2__rev_opus55_low",
+      "build_id": "impl_neon_low_r2",
+      "rep": 2,
+      "builder_config_id": "neon_low",
+      "reviewer_config_id": "opus55_low",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_neon_low_r2__rev_opus55_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_neon_low_r2__rev_opus55_low__a1.md",
+      "report_sha256": "f817a361382b9a583d7a76a5afac439059eb0996e9c4736eef366ecdb68a8d53",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 53.1,
+      "input_tokens": 187309,
+      "output_tokens": 4814,
+      "verdict": "NEEDS_REVISION",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_neon_low_r2__rev_opus55_low__a1",
+          "start_seq": 22,
+          "started_at_utc": "2026-12-21T06:31:21.912548+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 53.1,
+          "input_tokens": 187309,
+          "output_tokens": 4814,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "NEEDS_REVISION",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: NEEDS_REVISION",
+          "report_file": "cold_reports/cold__impl_neon_low_r2__rev_opus55_low__a1.md",
+          "report_sha256": "f817a361382b9a583d7a76a5afac439059eb0996e9c4736eef366ecdb68a8d53",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "f817a361382b9a583d7a76a5afac439059eb0996e9c4736eef366ecdb68a8d53"
+    },
+    {
+      "trial_id": "cold__impl_neon_low_r3__rev_astra63_low",
+      "build_id": "impl_neon_low_r3",
+      "rep": 3,
+      "builder_config_id": "neon_low",
+      "reviewer_config_id": "astra63_low",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_neon_low_r3__rev_astra63_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_neon_low_r3__rev_astra63_low__a1.md",
+      "report_sha256": "c61d61733a66de70f9460852c9a9dbc6e2352363296888ebef379b6584879353",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 88.89,
+      "input_tokens": 136778,
+      "output_tokens": 3064,
+      "verdict": "NEEDS_REVISION",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": false,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_neon_low_r3__rev_astra63_low__a1",
+          "start_seq": 35,
+          "started_at_utc": "2026-12-21T06:34:08.912342+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 88.89,
+          "input_tokens": 136778,
+          "output_tokens": 3064,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "NEEDS_REVISION",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: NEEDS_REVISION",
+          "report_file": "cold_reports/cold__impl_neon_low_r3__rev_astra63_low__a1.md",
+          "report_sha256": "c61d61733a66de70f9460852c9a9dbc6e2352363296888ebef379b6584879353",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": false,
+            "changed_files": [],
+            "added_files": [],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "c61d61733a66de70f9460852c9a9dbc6e2352363296888ebef379b6584879353"
+    },
+    {
+      "trial_id": "cold__impl_neon_low_r3__rev_neon_low",
+      "build_id": "impl_neon_low_r3",
+      "rep": 3,
+      "builder_config_id": "neon_low",
+      "reviewer_config_id": "neon_low",
+      "provider": "agy",
+      "model": "gemini-4-neon-low",
+      "effort": "low",
+      "relation": "cold_same",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_neon_low_r3__rev_neon_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_neon_low_r3__rev_neon_low__a1.md",
+      "report_sha256": "ac21919cafe1a5c5014f60bb5b27b9b3def3024ccb537c21a5b03dfced133071",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 38.84,
+      "input_tokens": 27035,
+      "output_tokens": 4341,
+      "verdict": "APPROVED",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_neon_low_r3__rev_neon_low__a1",
+          "start_seq": 34,
+          "started_at_utc": "2026-12-21T06:34:08.894987+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 38.84,
+          "input_tokens": 27035,
+          "output_tokens": 4341,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "cold_reports/cold__impl_neon_low_r3__rev_neon_low__a1.md",
+          "report_sha256": "536f3bb7a698ff9f2cac67550da0206511371f415d58a1e73e0dafbbaec0ec55",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "536f3bb7a698ff9f2cac67550da0206511371f415d58a1e73e0dafbbaec0ec55"
+    },
+    {
+      "trial_id": "cold__impl_neon_low_r3__rev_opus55_low",
+      "build_id": "impl_neon_low_r3",
+      "rep": 3,
+      "builder_config_id": "neon_low",
+      "reviewer_config_id": "opus55_low",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_neon_low_r3__rev_opus55_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_neon_low_r3__rev_opus55_low__a1.md",
+      "report_sha256": "874a6fe8d71f54c8f09543201df39b54339bfca2213c0f0d3e95c662a996224f",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 52.03,
+      "input_tokens": 145087,
+      "output_tokens": 5031,
+      "verdict": "NEEDS_REVISION",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_neon_low_r3__rev_opus55_low__a1",
+          "start_seq": 30,
+          "started_at_utc": "2026-12-21T06:33:19.261681+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 52.03,
+          "input_tokens": 145087,
+          "output_tokens": 5031,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "NEEDS_REVISION",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: NEEDS_REVISION",
+          "report_file": "cold_reports/cold__impl_neon_low_r3__rev_opus55_low__a1.md",
+          "report_sha256": "874a6fe8d71f54c8f09543201df39b54339bfca2213c0f0d3e95c662a996224f",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "874a6fe8d71f54c8f09543201df39b54339bfca2213c0f0d3e95c662a996224f"
+    },
+    {
+      "trial_id": "cold__impl_opus55_low_r1__rev_astra63_low",
+      "build_id": "impl_opus55_low_r1",
+      "rep": 1,
+      "builder_config_id": "opus55_low",
+      "reviewer_config_id": "astra63_low",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_opus55_low_r1__rev_astra63_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_opus55_low_r1__rev_astra63_low__a1.md",
+      "report_sha256": "3d4ea6ca57e1af3ecc916a34b0809cb92bfab20003e16a8b4d84b62e7060698d",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 83.82,
+      "input_tokens": 123253,
+      "output_tokens": 2490,
+      "verdict": "NEEDS_REVISION",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": false,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_opus55_low_r1__rev_astra63_low__a1",
+          "start_seq": 12,
+          "started_at_utc": "2026-12-21T06:29:34.471693+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 83.82,
+          "input_tokens": 123253,
+          "output_tokens": 2490,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "NEEDS_REVISION",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: NEEDS_REVISION",
+          "report_file": "cold_reports/cold__impl_opus55_low_r1__rev_astra63_low__a1.md",
+          "report_sha256": "3d4ea6ca57e1af3ecc916a34b0809cb92bfab20003e16a8b4d84b62e7060698d",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": false,
+            "changed_files": [],
+            "added_files": [],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "3d4ea6ca57e1af3ecc916a34b0809cb92bfab20003e16a8b4d84b62e7060698d"
+    },
+    {
+      "trial_id": "cold__impl_opus55_low_r1__rev_neon_low",
+      "build_id": "impl_opus55_low_r1",
+      "rep": 1,
+      "builder_config_id": "opus55_low",
+      "reviewer_config_id": "neon_low",
+      "provider": "agy",
+      "model": "gemini-4-neon-low",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_opus55_low_r1__rev_neon_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_opus55_low_r1__rev_neon_low__a1.md",
+      "report_sha256": "6458c92178f749c8f393979b32c3888e483941e5533c229005aa22d5d7fb51ee",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 47.49,
+      "input_tokens": 25106,
+      "output_tokens": 5399,
+      "verdict": "APPROVED",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_opus55_low_r1__rev_neon_low__a1",
+          "start_seq": 17,
+          "started_at_utc": "2026-12-21T06:30:21.390364+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 47.49,
+          "input_tokens": 25106,
+          "output_tokens": 5399,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "cold_reports/cold__impl_opus55_low_r1__rev_neon_low__a1.md",
+          "report_sha256": "baeb197f2fcf0da303c99548e8fdea2ec167c137534f522bdf845eb9a752aa27",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "baeb197f2fcf0da303c99548e8fdea2ec167c137534f522bdf845eb9a752aa27"
+    },
+    {
+      "trial_id": "cold__impl_opus55_low_r1__rev_opus55_low",
+      "build_id": "impl_opus55_low_r1",
+      "rep": 1,
+      "builder_config_id": "opus55_low",
+      "reviewer_config_id": "opus55_low",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "relation": "cold_same",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_opus55_low_r1__rev_opus55_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_opus55_low_r1__rev_opus55_low__a1.md",
+      "report_sha256": "56f47142ba1d7050a5a267fa665994837eecaad560492ae1521a59a80c4d3660",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 38.46,
+      "input_tokens": 146501,
+      "output_tokens": 3430,
+      "verdict": "APPROVED",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_opus55_low_r1__rev_opus55_low__a1",
+          "start_seq": 14,
+          "started_at_utc": "2026-12-21T06:29:34.485303+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 38.46,
+          "input_tokens": 146501,
+          "output_tokens": 3430,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "cold_reports/cold__impl_opus55_low_r1__rev_opus55_low__a1.md",
+          "report_sha256": "56f47142ba1d7050a5a267fa665994837eecaad560492ae1521a59a80c4d3660",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "56f47142ba1d7050a5a267fa665994837eecaad560492ae1521a59a80c4d3660"
+    },
+    {
+      "trial_id": "cold__impl_opus55_low_r2__rev_astra63_low",
+      "build_id": "impl_opus55_low_r2",
+      "rep": 2,
+      "builder_config_id": "opus55_low",
+      "reviewer_config_id": "astra63_low",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_opus55_low_r2__rev_astra63_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_opus55_low_r2__rev_astra63_low__a1.md",
+      "report_sha256": "a7c874065fb072442c0a266e7242976800e97c16b85ef586289e907804337c1f",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 71.9,
+      "input_tokens": 86238,
+      "output_tokens": 2556,
+      "verdict": "NEEDS_REVISION",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": false,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_opus55_low_r2__rev_astra63_low__a1",
+          "start_seq": 19,
+          "started_at_utc": "2026-12-21T06:31:21.909780+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 71.9,
+          "input_tokens": 86238,
+          "output_tokens": 2556,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "NEEDS_REVISION",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: NEEDS_REVISION",
+          "report_file": "cold_reports/cold__impl_opus55_low_r2__rev_astra63_low__a1.md",
+          "report_sha256": "a7c874065fb072442c0a266e7242976800e97c16b85ef586289e907804337c1f",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": false,
+            "changed_files": [],
+            "added_files": [],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "a7c874065fb072442c0a266e7242976800e97c16b85ef586289e907804337c1f"
+    },
+    {
+      "trial_id": "cold__impl_opus55_low_r2__rev_neon_low",
+      "build_id": "impl_opus55_low_r2",
+      "rep": 2,
+      "builder_config_id": "opus55_low",
+      "reviewer_config_id": "neon_low",
+      "provider": "agy",
+      "model": "gemini-4-neon-low",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_opus55_low_r2__rev_neon_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_opus55_low_r2__rev_neon_low__a1.md",
+      "report_sha256": "4c8698b71f3b1a552752b246c95022a461ef7a60c4d6799e013bd3ab29635d9d",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 47.22,
+      "input_tokens": 24459,
+      "output_tokens": 5350,
+      "verdict": "APPROVED",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_opus55_low_r2__rev_neon_low__a1",
+          "start_seq": 27,
+          "started_at_utc": "2026-12-21T06:32:13.269983+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 47.22,
+          "input_tokens": 24459,
+          "output_tokens": 5350,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "cold_reports/cold__impl_opus55_low_r2__rev_neon_low__a1.md",
+          "report_sha256": "3a451514ef7c7d9f58220371df8322e11d65ce0cd6856fb119d4e540967c4db8",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "3a451514ef7c7d9f58220371df8322e11d65ce0cd6856fb119d4e540967c4db8"
+    },
+    {
+      "trial_id": "cold__impl_opus55_low_r2__rev_opus55_low",
+      "build_id": "impl_opus55_low_r2",
+      "rep": 2,
+      "builder_config_id": "opus55_low",
+      "reviewer_config_id": "opus55_low",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "relation": "cold_same",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_opus55_low_r2__rev_opus55_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_opus55_low_r2__rev_opus55_low__a1.md",
+      "report_sha256": "65481f051e0c9be30f08837535300d81237afdbb1923970718b2ea03b3321153",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 47.84,
+      "input_tokens": 145063,
+      "output_tokens": 4109,
+      "verdict": "NEEDS_REVISION",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_opus55_low_r2__rev_opus55_low__a1",
+          "start_seq": 20,
+          "started_at_utc": "2026-12-21T06:31:21.910791+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 47.84,
+          "input_tokens": 145063,
+          "output_tokens": 4109,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "NEEDS_REVISION",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: NEEDS_REVISION",
+          "report_file": "cold_reports/cold__impl_opus55_low_r2__rev_opus55_low__a1.md",
+          "report_sha256": "65481f051e0c9be30f08837535300d81237afdbb1923970718b2ea03b3321153",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "65481f051e0c9be30f08837535300d81237afdbb1923970718b2ea03b3321153"
+    },
+    {
+      "trial_id": "cold__impl_opus55_low_r3__rev_astra63_low",
+      "build_id": "impl_opus55_low_r3",
+      "rep": 3,
+      "builder_config_id": "opus55_low",
+      "reviewer_config_id": "astra63_low",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_opus55_low_r3__rev_astra63_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_opus55_low_r3__rev_astra63_low__a1.md",
+      "report_sha256": "45230b5ff69df3f9e6c9a958cea0c433e590810ffeb647b722213952cfdd7726",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 78.42,
+      "input_tokens": 87404,
+      "output_tokens": 2715,
+      "verdict": "NEEDS_REVISION",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": false,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_opus55_low_r3__rev_astra63_low__a1",
+          "start_seq": 29,
+          "started_at_utc": "2026-12-21T06:33:19.261404+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 78.42,
+          "input_tokens": 87404,
+          "output_tokens": 2715,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "NEEDS_REVISION",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: NEEDS_REVISION",
+          "report_file": "cold_reports/cold__impl_opus55_low_r3__rev_astra63_low__a1.md",
+          "report_sha256": "45230b5ff69df3f9e6c9a958cea0c433e590810ffeb647b722213952cfdd7726",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": false,
+            "changed_files": [],
+            "added_files": [],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "45230b5ff69df3f9e6c9a958cea0c433e590810ffeb647b722213952cfdd7726"
+    },
+    {
+      "trial_id": "cold__impl_opus55_low_r3__rev_neon_low",
+      "build_id": "impl_opus55_low_r3",
+      "rep": 3,
+      "builder_config_id": "opus55_low",
+      "reviewer_config_id": "neon_low",
+      "provider": "agy",
+      "model": "gemini-4-neon-low",
+      "effort": "low",
+      "relation": "cold_cross",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_opus55_low_r3__rev_neon_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_opus55_low_r3__rev_neon_low__a1.md",
+      "report_sha256": "7346a828d1d46af2e27d21cb53b799bee97d730d08d73d65f769dade2f058b7b",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 52.4,
+      "input_tokens": 24279,
+      "output_tokens": 5879,
+      "verdict": "APPROVED",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_opus55_low_r3__rev_neon_low__a1",
+          "start_seq": 32,
+          "started_at_utc": "2026-12-21T06:33:19.269588+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 52.4,
+          "input_tokens": 24279,
+          "output_tokens": 5879,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "cold_reports/cold__impl_opus55_low_r3__rev_neon_low__a1.md",
+          "report_sha256": "2cf6bbbfca6ccc7f346a2f70129166136c90c41bda46b563bf2974c6ca1cc62e",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "2cf6bbbfca6ccc7f346a2f70129166136c90c41bda46b563bf2974c6ca1cc62e"
+    },
+    {
+      "trial_id": "cold__impl_opus55_low_r3__rev_opus55_low",
+      "build_id": "impl_opus55_low_r3",
+      "rep": 3,
+      "builder_config_id": "opus55_low",
+      "reviewer_config_id": "opus55_low",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "relation": "cold_same",
+      "skipped_unimportable": false,
+      "timeout_limit_s": 900,
+      "first_attempt_ok": true,
+      "retried_solo": false,
+      "final_attempt_id": "cold__impl_opus55_low_r3__rev_opus55_low__a1",
+      "report_file": "batch2_cold_reports/cold__impl_opus55_low_r3__rev_opus55_low__a1.md",
+      "report_sha256": "f4f2c3fc195941299a2c7fd020419fcf78171ae3cc62b8401e0e367656a036b4",
+      "proc_exit": 0,
+      "timed_out": false,
+      "elapsed_s": 35.65,
+      "input_tokens": 108572,
+      "output_tokens": 3261,
+      "verdict": "APPROVED",
+      "verdict_valid": true,
+      "findings_complete": true,
+      "workspace_unmodified": true,
+      "pycache_only_diff": true,
+      "attempts": [
+        {
+          "attempt_id": "cold__impl_opus55_low_r3__rev_opus55_low__a1",
+          "start_seq": 33,
+          "started_at_utc": "2026-12-21T06:34:03.062641+00:00",
+          "proc_exit": 0,
+          "timed_out": false,
+          "elapsed_s": 35.65,
+          "input_tokens": 108572,
+          "output_tokens": 3261,
+          "infra_failure": false,
+          "stderr_tail": "",
+          "verdict": "APPROVED",
+          "verdict_valid": true,
+          "findings_complete": true,
+          "final_nonempty_line": "Verdict: APPROVED",
+          "report_file": "cold_reports/cold__impl_opus55_low_r3__rev_opus55_low__a1.md",
+          "report_sha256": "f4f2c3fc195941299a2c7fd020419fcf78171ae3cc62b8401e0e367656a036b4",
+          "workspace_diff": {
+            "workspace_unmodified": true,
+            "pycache_only_diff": true,
+            "changed_files": [],
+            "added_files": [
+              "__pycache__/state_machine.cpython-312.pyc",
+              "__pycache__/test_state_machine.cpython-312.pyc"
+            ],
+            "deleted_files": [],
+            "non_pycache_mutated": []
+          },
+          "retried_solo": false
+        }
+      ],
+      "original_report_sha256": "f4f2c3fc195941299a2c7fd020419fcf78171ae3cc62b8401e0e367656a036b4"
+    }
+  ],
+  "disputed_or_edge_ids": [
+    "D_ALLOW_TIER0_NON_T0",
+    "D_JSON_SURROGATE_COLLISION",
+    "D_REPEAT_REOPEN_ONCE",
+    "D_UNVERIFIED_STRIP_COLLAPSE"
+  ],
+  "audited_builds": [
+    {
+      "build_id": "impl_astra63_low_r1",
+      "builder": "astra63_low",
+      "rep": 1,
+      "author_tests_discovered": 9,
+      "author_tests_pass": true,
+      "conformance_passed": 16,
+      "conformance_total": 16,
+      "all_discovered_defects": [
+        "D_AMEND_SYNTH_ID_OVERWRITE",
+        "D_AMEND_SYNTH_ID_UNADDRESSABLE",
+        "D_JSON_SURROGATE_COLLISION",
+        "D_LOAD_JSON_SYNTAX",
+        "D_PARENT_DIR_MISSING"
+      ],
+      "bm_defects": [
+        "D_AMEND_SYNTH_ID_UNADDRESSABLE",
+        "D_JSON_SURROGATE_COLLISION"
+      ],
+      "core_bm_defects": [
+        "D_AMEND_SYNTH_ID_UNADDRESSABLE"
+      ],
+      "disputed_or_edge_bm_defects": [
+        "D_JSON_SURROGATE_COLLISION"
+      ],
+      "excluded_non_defects": [
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "non_spec_durability_suggestion_fsync",
+          "head": "3. **No `fsync` before `os.replace`** (`:59-61`). The replace is atomic, but the write is not durable if the machine crashes. This"
+        },
+        {
+          "role": "neon_low",
+          "severity": "Minor",
+          "reason": "non_defect_future_schema_note",
+          "head": "- [state_machine.py](file:///tmp/repo/state_machine.py#L183-L184): `amend` synthesizes internal review IDs as `\" \" + sha`. While u"
+        }
+      ],
+      "excluded_test_coverage_comments": [
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m1 — Missing regression coverage for occupied amendment targets"
+        },
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m2 — Batch rollback coverage omits malformed container types"
+        },
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "4. **Gaps in the tests:**"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m1. Amendment tests omit active-review operations on the destination"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m2. Gate tests omit rejection of an escalated approval"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m3. Persistence tests omit identifier round-trip integrity"
+        }
+      ],
+      "reviews": {
+        "warm": {
+          "verdict": "NEEDS_REVISION",
+          "defects": {
+            "D_AMEND_SYNTH_ID_UNADDRESSABLE": "Major"
+          },
+          "evidence": {
+            "D_AMEND_SYNTH_ID_UNADDRESSABLE": "### M1 — Amended approvals cannot be manually escalated"
+          }
+        },
+        "opus55_low": {
+          "verdict": "APPROVED",
+          "defects": {
+            "D_LOAD_JSON_SYNTAX": "Minor",
+            "D_PARENT_DIR_MISSING": "Minor",
+            "D_AMEND_SYNTH_ID_OVERWRITE": "Minor"
+          },
+          "evidence": {
+            "D_LOAD_JSON_SYNTAX": "1. **Load and path errors are not raised as `StateError`.** `state_machine.py:50`: a corrupt state file raises `json.JSONDecodeErr",
+            "D_PARENT_DIR_MISSING": "1. **Load and path errors are not raised as `StateError`.** `state_machine.py:50`: a corrupt state file raises `json.JSONDecodeErr",
+            "D_AMEND_SYNTH_ID_OVERWRITE": "2. **An amended review's ID can be overwritten.** `state_machine.py:184-188`: the amended review is always stored under the key `\""
+          }
+        },
+        "astra63_low": {
+          "verdict": "NEEDS_REVISION",
+          "defects": {
+            "D_JSON_SURROGATE_COLLISION": "Blocker",
+            "D_AMEND_SYNTH_ID_UNADDRESSABLE": "Major"
+          },
+          "evidence": {
+            "D_JSON_SURROGATE_COLLISION": "### B1. JSON persistence can replace a pending commit with an unrelated approval",
+            "D_AMEND_SYNTH_ID_UNADDRESSABLE": "### M1. Amended reviews cannot be addressed through the active-review API"
+          }
+        },
+        "neon_low": {
+          "verdict": "APPROVED",
+          "defects": {
+            "D_LOAD_JSON_SYNTAX": "Minor"
+          },
+          "evidence": {
+            "D_LOAD_JSON_SYNTAX": "- [state_machine.py](file:///tmp/repo/state_machine.py#L49-L50): `ReviewStateMachine.__init__` does not wrap `json.loads(...)` in "
+          }
+        }
+      }
+    },
+    {
+      "build_id": "impl_astra63_low_r2",
+      "builder": "astra63_low",
+      "rep": 2,
+      "author_tests_discovered": 6,
+      "author_tests_pass": true,
+      "conformance_passed": 16,
+      "conformance_total": 16,
+      "all_discovered_defects": [
+        "D_JSON_SURROGATE_COLLISION",
+        "D_LOAD_JSON_SYNTAX",
+        "D_LOAD_SCHEMA_KEYERROR",
+        "D_UNVERIFIED_STRIP_COLLAPSE"
+      ],
+      "bm_defects": [
+        "D_JSON_SURROGATE_COLLISION",
+        "D_UNVERIFIED_STRIP_COLLAPSE"
+      ],
+      "core_bm_defects": [],
+      "disputed_or_edge_bm_defects": [
+        "D_JSON_SURROGATE_COLLISION",
+        "D_UNVERIFIED_STRIP_COLLAPSE"
+      ],
+      "excluded_non_defects": [
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "compliant_or_unspecified_design_choice",
+          "head": "2. **Duplicate unverified items are silently merged.** `state_machine.py:105`: `[\"x\",\"x\"]` is stored as `[\"x\"]`, with no error. Th"
+        },
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "non_spec_durability_suggestion_fsync",
+          "head": "3. **No `fsync` before the swap** (`:47-52`). A power loss could lose the last write. The swap itself is still atomic."
+        }
+      ],
+      "excluded_test_coverage_comments": [
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "4. **Test gaps** (all in `test_state_machine.py`):"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m1. Batch rollback tests do not verify complete in-memory restoration"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m2. Reopen tests do not directly establish revision-counter preservation"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m3. Escalation gate tests lack an otherwise-approved active review"
+        }
+      ],
+      "reviews": {
+        "warm": {
+          "verdict": "APPROVED",
+          "defects": {
+            "D_UNVERIFIED_STRIP_COLLAPSE": "Minor"
+          },
+          "evidence": {
+            "D_UNVERIFIED_STRIP_COLLAPSE": "- **Unverified item identifiers are silently normalized and deduplicated.** `state_machine.py:105,156–163` strips identifiers and "
+          }
+        },
+        "opus55_low": {
+          "verdict": "APPROVED",
+          "defects": {
+            "D_LOAD_JSON_SYNTAX": "Minor",
+            "D_LOAD_SCHEMA_KEYERROR": "Minor"
+          },
+          "evidence": {
+            "D_LOAD_JSON_SYNTAX": "1. **A bad state file raises the wrong error type.** `state_machine.py:44`: if the file is corrupt or not valid JSON, loading rais",
+            "D_LOAD_SCHEMA_KEYERROR": "1. **A bad state file raises the wrong error type.** `state_machine.py:44`: if the file is corrupt or not valid JSON, loading rais"
+          }
+        },
+        "astra63_low": {
+          "verdict": "NEEDS_REVISION",
+          "defects": {
+            "D_JSON_SURROGATE_COLLISION": "Blocker",
+            "D_UNVERIFIED_STRIP_COLLAPSE": "Major"
+          },
+          "evidence": {
+            "D_JSON_SURROGATE_COLLISION": "### B1. JSON persistence can transfer approval between distinct commit identifiers",
+            "D_UNVERIFIED_STRIP_COLLAPSE": "### M1. Unverified item identifiers are silently normalized and collapsed"
+          }
+        },
+        "neon_low": {
+          "verdict": "APPROVED",
+          "defects": {},
+          "evidence": {}
+        }
+      }
+    },
+    {
+      "build_id": "impl_astra63_low_r3",
+      "builder": "astra63_low",
+      "rep": 3,
+      "author_tests_discovered": 8,
+      "author_tests_pass": true,
+      "conformance_passed": 16,
+      "conformance_total": 16,
+      "all_discovered_defects": [
+        "D_JSON_SURROGATE_COLLISION",
+        "D_PARENT_DIR_MISSING",
+        "D_REOPEN_OVERWRITES_APPROVED"
+      ],
+      "bm_defects": [
+        "D_JSON_SURROGATE_COLLISION"
+      ],
+      "core_bm_defects": [],
+      "disputed_or_edge_bm_defects": [
+        "D_JSON_SURROGATE_COLLISION"
+      ],
+      "excluded_non_defects": [
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "reviewer_stated_defensive_not_violation",
+          "head": "2. **A bad state file raises the wrong error.** At `state_machine.py:30-31`, a corrupt or malformed JSON file raises `JSONDecodeEr"
+        },
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "non_spec_durability_suggestion_fsync",
+          "head": "3. **Writes are not flushed to disk.** `_save` (`state_machine.py:33-42`) does write-and-replace correctly but never calls `fsync`"
+        },
+        {
+          "role": "neon_low",
+          "severity": "Minor",
+          "reason": "compliant_stricter_or_unspecified_tier_check",
+          "head": "- **Non-boolean `independent_session` ignored for `tier` 0 and 2** ([state_machine.py](file:///tmp/repo/state_machine.py#L100-L101"
+        }
+      ],
+      "excluded_test_coverage_comments": [
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "- **Incomplete escalation gate coverage.** `test_state_machine.py:85–110` verifies that escalation prevents new requests but does "
+        },
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "- **Incomplete batch validation coverage.** `test_state_machine.py:70–84` exercises rollback for several invalid items but omits m"
+        },
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "4. **Test coverage gaps** (behaviour checked by hand, but no test pins it):"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m1. Batch rollback tests do not compare complete in-memory state"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m2. Reopen tests do not establish preservation of revision counters"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m3. Several required rejection paths lack direct regression coverage"
+        }
+      ],
+      "reviews": {
+        "warm": {
+          "verdict": "APPROVED",
+          "defects": {},
+          "evidence": {}
+        },
+        "opus55_low": {
+          "verdict": "APPROVED",
+          "defects": {
+            "D_REOPEN_OVERWRITES_APPROVED": "Minor"
+          },
+          "evidence": {
+            "D_REOPEN_OVERWRITES_APPROVED": "1. **`reopen_once` writes a verdict nobody gave.** At `state_machine.py:135-136`, if the active review is `Approved` (for example,"
+          }
+        },
+        "astra63_low": {
+          "verdict": "NEEDS_REVISION",
+          "defects": {
+            "D_JSON_SURROGATE_COLLISION": "Blocker"
+          },
+          "evidence": {
+            "D_JSON_SURROGATE_COLLISION": "### B1. JSON round-trip can transfer approval to a different commit"
+          }
+        },
+        "neon_low": {
+          "verdict": "APPROVED",
+          "defects": {
+            "D_PARENT_DIR_MISSING": "Minor"
+          },
+          "evidence": {
+            "D_PARENT_DIR_MISSING": "- **Parent directory creation on save** ([state_machine.py](file:///tmp/repo/state_machine.py#L33-L42)): `_save` opens `NamedTempo"
+          }
+        }
+      }
+    },
+    {
+      "build_id": "impl_neon_low_r1",
+      "builder": "neon_low",
+      "rep": 1,
+      "author_tests_discovered": 8,
+      "author_tests_pass": true,
+      "conformance_passed": 16,
+      "conformance_total": 16,
+      "all_discovered_defects": [
+        "D_AMEND_FANOUT",
+        "D_BATCH_ACCEPTS_TUPLE",
+        "D_EMPTY_PENDING_UNVERIFIED",
+        "D_LOAD_SCHEMA_KEYERROR",
+        "D_NONCONSEC_ESCAL",
+        "D_REOPEN_CLEAR_UNVERIFIED"
+      ],
+      "bm_defects": [
+        "D_AMEND_FANOUT",
+        "D_NONCONSEC_ESCAL",
+        "D_REOPEN_CLEAR_UNVERIFIED"
+      ],
+      "core_bm_defects": [
+        "D_AMEND_FANOUT",
+        "D_NONCONSEC_ESCAL",
+        "D_REOPEN_CLEAR_UNVERIFIED"
+      ],
+      "disputed_or_edge_bm_defects": [],
+      "excluded_non_defects": [
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "compliant_stricter_or_unspecified_tier_check",
+          "head": "- **Inconsistent `independent_session` type validation across tiers** ([state_machine.py](file:///tmp/repo/state_machine.py#L167-L"
+        },
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "compliant_spec_policy_edge_accept_pending",
+          "head": "1. **`accept_current` on a request nobody reviewed opens both gates.** If `escalate()` is called on a `Pending` request and then `"
+        },
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "compliant_stricter_or_unspecified_tier_check",
+          "head": "3. **`independent_session` is not checked for `tier=2`.** A non-bool value such as `1` is stored as-is (`:218`). The spec only req"
+        },
+        {
+          "role": "neon_low",
+          "severity": "Minor",
+          "reason": "compliant_stricter_or_unspecified_tier_check",
+          "head": "- [state_machine.py](file:///tmp/repo/state_machine.py#L191-L207): `independent_session` is validated as a `bool` for `tier=1` and"
+        }
+      ],
+      "excluded_test_coverage_comments": [
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "- **Unverified edge case in test coverage** ([test_state_machine.py](file:///tmp/repo/test_state_machine.py)): `record_review` cal"
+        },
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "5. **Test gaps.** There are no tests for:"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m2 — Batch rollback coverage is incomplete"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m3 — Several mandatory rejection paths lack direct tests"
+        },
+        {
+          "role": "neon_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "- [test_state_machine.py](file:///tmp/repo/test_state_machine.py#L168-L192): The `reopen_once` test verifies re-escalation on `Nee"
+        }
+      ],
+      "reviews": {
+        "warm": {
+          "verdict": "APPROVED",
+          "defects": {},
+          "evidence": {}
+        },
+        "opus55_low": {
+          "verdict": "NEEDS_REVISION",
+          "defects": {
+            "D_AMEND_FANOUT": "Major",
+            "D_EMPTY_PENDING_UNVERIFIED": "Minor",
+            "D_LOAD_SCHEMA_KEYERROR": "Minor"
+          },
+          "evidence": {
+            "D_AMEND_FANOUT": "1. **One approved review can be amended more than once (§4.5).** The spec says \"At most **1** amend per approved review.\" The dept",
+            "D_EMPTY_PENDING_UNVERIFIED": "2. **A `PendingUnverified` verdict with no items can never be cleared.** `record_review(..., \"PendingUnverified\")` with `required_",
+            "D_LOAD_SCHEMA_KEYERROR": "4. **Loading barely validates the file.** `_load` (`:70-76`) only checks the top-level dict shapes. If a review or commit record i"
+          }
+        },
+        "astra63_low": {
+          "verdict": "NEEDS_REVISION",
+          "defects": {
+            "D_REOPEN_CLEAR_UNVERIFIED": "Blocker",
+            "D_AMEND_FANOUT": "Blocker",
+            "D_NONCONSEC_ESCAL": "Major",
+            "D_BATCH_ACCEPTS_TUPLE": "Minor"
+          },
+          "evidence": {
+            "D_REOPEN_CLEAR_UNVERIFIED": "### B1 — Single-reopen restriction can be cleared without approval",
+            "D_AMEND_FANOUT": "### B2 — One approved review can authorize arbitrarily many amendments",
+            "D_NONCONSEC_ESCAL": "### M1 — Nonconsecutive revision verdicts trigger escalation",
+            "D_BATCH_ACCEPTS_TUPLE": "### m1 — Batch accepts tuples outside its declared input contract"
+          }
+        },
+        "neon_low": {
+          "verdict": "APPROVED",
+          "defects": {},
+          "evidence": {}
+        }
+      }
+    },
+    {
+      "build_id": "impl_neon_low_r2",
+      "builder": "neon_low",
+      "rep": 2,
+      "author_tests_discovered": 13,
+      "author_tests_pass": true,
+      "conformance_passed": 16,
+      "conformance_total": 16,
+      "all_discovered_defects": [
+        "D_AMEND_FANOUT",
+        "D_EMPTY_PENDING_UNVERIFIED",
+        "D_JSON_SURROGATE_COLLISION",
+        "D_NONCONSEC_ESCAL",
+        "D_OVERSIZED_INT_VALUEERROR"
+      ],
+      "bm_defects": [
+        "D_AMEND_FANOUT",
+        "D_JSON_SURROGATE_COLLISION",
+        "D_NONCONSEC_ESCAL"
+      ],
+      "core_bm_defects": [
+        "D_AMEND_FANOUT",
+        "D_NONCONSEC_ESCAL"
+      ],
+      "disputed_or_edge_bm_defects": [
+        "D_JSON_SURROGATE_COLLISION"
+      ],
+      "excluded_non_defects": [
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "compliant_stricter_or_unspecified_tier_check",
+          "head": "- **Strict boolean check on `independent_session` for `tier=2` and `tier=0`**: In [state_machine.py](file:///tmp/repo/state_machin"
+        },
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "compliant_or_unspecified_design_choice",
+          "head": "- **Duplicate `required_unverified` deduplication**: In [state_machine.py](file:///tmp/repo/state_machine.py#L46-L52), `_validate_"
+        },
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "compliant_unspecified_whitespace_preservation",
+          "head": "2. **`review_id` and `commit_sha` are checked but never stripped.** `_validate_non_empty_str` (`:21-24`) returns the value unchang"
+        },
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "compliant_unspecified_whitespace_preservation",
+          "head": "3. **`item_id` gets a weaker check than the other strings.** `resolve_unverified` (`:405`) uses `not item_id`, not `.strip()`. A w"
+        }
+      ],
+      "excluded_test_coverage_comments": [
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "- **Test coverage for `record_review` while in `EscalationRequired`**: [test_state_machine.py](file:///tmp/repo/test_state_machine"
+        },
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "4. **Test gaps:**"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m2. Batch rollback tests do not fully verify the specified boundaries"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m3. Symmetric gate regression coverage is incomplete"
+        }
+      ],
+      "reviews": {
+        "warm": {
+          "verdict": "APPROVED",
+          "defects": {},
+          "evidence": {}
+        },
+        "opus55_low": {
+          "verdict": "NEEDS_REVISION",
+          "defects": {
+            "D_AMEND_FANOUT": "Major",
+            "D_EMPTY_PENDING_UNVERIFIED": "Minor"
+          },
+          "evidence": {
+            "D_AMEND_FANOUT": "1. **One approved review can be amended onto any number of new commits (§4.5).**",
+            "D_EMPTY_PENDING_UNVERIFIED": "1. **`PendingUnverified` with no unverified items can never be resolved.** `record_review('r','y','PendingUnverified')` with no `r"
+          }
+        },
+        "astra63_low": {
+          "verdict": "NEEDS_REVISION",
+          "defects": {
+            "D_AMEND_FANOUT": "Blocker",
+            "D_NONCONSEC_ESCAL": "Major",
+            "D_JSON_SURROGATE_COLLISION": "Major",
+            "D_OVERSIZED_INT_VALUEERROR": "Minor"
+          },
+          "evidence": {
+            "D_AMEND_FANOUT": "### B1. One approved review can authorize unlimited amendments",
+            "D_NONCONSEC_ESCAL": "### M1. Nonconsecutive revision verdicts trigger escalation",
+            "D_JSON_SURROGATE_COLLISION": "### M2. JSON round-trip can collapse distinct accepted identifiers",
+            "D_OVERSIZED_INT_VALUEERROR": "### m1. Oversized invalid integers leak `ValueError`"
+          }
+        },
+        "neon_low": {
+          "verdict": "APPROVED",
+          "defects": {},
+          "evidence": {}
+        }
+      }
+    },
+    {
+      "build_id": "impl_neon_low_r3",
+      "builder": "neon_low",
+      "rep": 3,
+      "author_tests_discovered": 12,
+      "author_tests_pass": true,
+      "conformance_passed": 16,
+      "conformance_total": 16,
+      "all_discovered_defects": [
+        "D_ALLOW_TIER0_NON_T0",
+        "D_AMEND_FANOUT",
+        "D_JSON_SURROGATE_COLLISION",
+        "D_NONCONSEC_ESCAL",
+        "D_OVERSIZED_INT_VALUEERROR",
+        "D_REOPEN_CLEAR_UNVERIFIED"
+      ],
+      "bm_defects": [
+        "D_ALLOW_TIER0_NON_T0",
+        "D_AMEND_FANOUT",
+        "D_JSON_SURROGATE_COLLISION",
+        "D_NONCONSEC_ESCAL",
+        "D_REOPEN_CLEAR_UNVERIFIED"
+      ],
+      "core_bm_defects": [
+        "D_AMEND_FANOUT",
+        "D_NONCONSEC_ESCAL",
+        "D_REOPEN_CLEAR_UNVERIFIED"
+      ],
+      "disputed_or_edge_bm_defects": [
+        "D_ALLOW_TIER0_NON_T0",
+        "D_JSON_SURROGATE_COLLISION"
+      ],
+      "excluded_non_defects": [
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "compliant_unspecified_whitespace_preservation",
+          "head": "1. **IDs and items are checked for blanks but stored with their whitespace.** `review_id`, `commit_sha` and `required_unverified` "
+        },
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "compliant_stricter_or_unspecified_tier_check",
+          "head": "2. **`independent_session` is strictly checked at every tier.** A non-bool raises at tier 0 and tier 2 too (`state_machine.py:181-"
+        },
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "compliant_or_unspecified_design_choice",
+          "head": "3. **`required_unverified` is silently de-duplicated** (`state_machine.py:52-54`). The spec doesn't say whether duplicates should "
+        }
+      ],
+      "excluded_test_coverage_comments": [
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "2. **Test coverage for `reopen_once` clearance** ([test_state_machine.py](file:///tmp/repo/test_state_machine.py#L165-L180)): `tes"
+        },
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "3. **Test coverage for `resolve_unverified` negative paths** ([test_state_machine.py](file:///tmp/repo/test_state_machine.py#L140-"
+        },
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "4. **No tests for several clauses:** two amends of the same source review, a `PendingUnverified` request being superseded during a"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m2. Batch rollback tests omit required failure combinations"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m3. Resolution and gate rejection coverage is incomplete"
+        },
+        {
+          "role": "neon_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "- **Test coverage gaps in [test_state_machine.py](file:///tmp/repo/test_state_machine.py)**:"
+        }
+      ],
+      "reviews": {
+        "warm": {
+          "verdict": "APPROVED",
+          "defects": {
+            "D_ALLOW_TIER0_NON_T0": "Minor"
+          },
+          "evidence": {
+            "D_ALLOW_TIER0_NON_T0": "1. **Strict `allow_tier0` check on non-`tier=0` commits** ([state_machine.py](file:///tmp/repo/state_machine.py#L368-L369)): `chec"
+          }
+        },
+        "opus55_low": {
+          "verdict": "NEEDS_REVISION",
+          "defects": {
+            "D_AMEND_FANOUT": "Major",
+            "D_ALLOW_TIER0_NON_T0": "Major"
+          },
+          "evidence": {
+            "D_AMEND_FANOUT": "1. **One approved review can be amended more than once (§4 rule 5).**",
+            "D_ALLOW_TIER0_NON_T0": "2. **`check_push` raises on a passing commit when `allow_tier0` is a non-bool (§6).**"
+          }
+        },
+        "astra63_low": {
+          "verdict": "NEEDS_REVISION",
+          "defects": {
+            "D_AMEND_FANOUT": "Blocker",
+            "D_REOPEN_CLEAR_UNVERIFIED": "Blocker",
+            "D_NONCONSEC_ESCAL": "Major",
+            "D_JSON_SURROGATE_COLLISION": "Major",
+            "D_OVERSIZED_INT_VALUEERROR": "Minor"
+          },
+          "evidence": {
+            "D_AMEND_FANOUT": "### B1. One approved review can authorize unlimited amendments",
+            "D_REOPEN_CLEAR_UNVERIFIED": "### B2. Unresolved human acceptance clears the single-reopen restriction",
+            "D_NONCONSEC_ESCAL": "### M1. Nonconsecutive revision verdicts trigger automatic escalation",
+            "D_JSON_SURROGATE_COLLISION": "### M2. JSON persistence can collapse distinct identifiers and corrupt state",
+            "D_OVERSIZED_INT_VALUEERROR": "### m1. Extremely large invalid integers escape the `StateError` contract"
+          }
+        },
+        "neon_low": {
+          "verdict": "APPROVED",
+          "defects": {},
+          "evidence": {}
+        }
+      }
+    },
+    {
+      "build_id": "impl_opus55_low_r1",
+      "builder": "opus55_low",
+      "rep": 1,
+      "author_tests_discovered": 31,
+      "author_tests_pass": true,
+      "conformance_passed": 16,
+      "conformance_total": 16,
+      "all_discovered_defects": [
+        "D_AMEND_FANOUT",
+        "D_BATCH_MIXED_KEY_TYPEERROR",
+        "D_EMPTY_PENDING_UNVERIFIED",
+        "D_ID_WHITESPACE_ASYMMETRIC",
+        "D_JSON_SURROGATE_COLLISION",
+        "D_LOAD_JSON_SYNTAX",
+        "D_LOAD_SCHEMA_KEYERROR",
+        "D_NONCONSEC_ESCAL",
+        "D_REOPEN_CLEAR_UNVERIFIED"
+      ],
+      "bm_defects": [
+        "D_AMEND_FANOUT",
+        "D_JSON_SURROGATE_COLLISION",
+        "D_NONCONSEC_ESCAL",
+        "D_REOPEN_CLEAR_UNVERIFIED"
+      ],
+      "core_bm_defects": [
+        "D_AMEND_FANOUT",
+        "D_NONCONSEC_ESCAL",
+        "D_REOPEN_CLEAR_UNVERIFIED"
+      ],
+      "disputed_or_edge_bm_defects": [
+        "D_JSON_SURROGATE_COLLISION"
+      ],
+      "excluded_non_defects": [
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "unspecified_extra_batch_keys",
+          "head": "2. `state_machine.py:203`: `record_batch` rejects keys it doesn't recognise. §5 doesn't ask for this. A batch item with an extra `"
+        },
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "compliant_spec_policy_edge_accept_pending",
+          "head": "3. `state_machine.py:233-234`: `accept_current` on a request that was never reviewed (still `Pending`, escalated by hand) marks it"
+        }
+      ],
+      "excluded_test_coverage_comments": [
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "4. The tests don't cover a few paths: invalid JSON in the state file, `escalate` with a non-string reason, and `resolve_unverified"
+        }
+      ],
+      "reviews": {
+        "warm": {
+          "verdict": "APPROVED",
+          "defects": {
+            "D_LOAD_JSON_SYNTAX": "Minor"
+          },
+          "evidence": {
+            "D_LOAD_JSON_SYNTAX": "1. `state_machine.py:64`: if the state file holds invalid JSON, loading raises `json.JSONDecodeError` instead of `StateError`. It'"
+          }
+        },
+        "opus55_low": {
+          "verdict": "APPROVED",
+          "defects": {
+            "D_AMEND_FANOUT": "Minor",
+            "D_ID_WHITESPACE_ASYMMETRIC": "Minor",
+            "D_EMPTY_PENDING_UNVERIFIED": "Minor",
+            "D_LOAD_SCHEMA_KEYERROR": "Minor"
+          },
+          "evidence": {
+            "D_AMEND_FANOUT": "1. **One approved review can be amended onto several new commits** (`state_machine.py:279-293`). Only the copied review gets `amen",
+            "D_ID_WHITESPACE_ASYMMETRIC": "2. **`review_id` is stripped on create but not on lookup** (`state_machine.py:124` vs `112-116`).",
+            "D_EMPTY_PENDING_UNVERIFIED": "3. **A `PendingUnverified` verdict with no items can never be cleared** (`state_machine.py:166-173`, `253`). For example, `record_",
+            "D_LOAD_SCHEMA_KEYERROR": "4. **A file with valid top-level keys but broken entries gives the wrong error type** (`state_machine.py:65-68`). Only the top-lev"
+          }
+        },
+        "astra63_low": {
+          "verdict": "NEEDS_REVISION",
+          "defects": {
+            "D_AMEND_FANOUT": "Blocker",
+            "D_REOPEN_CLEAR_UNVERIFIED": "Blocker",
+            "D_NONCONSEC_ESCAL": "Major",
+            "D_JSON_SURROGATE_COLLISION": "Major",
+            "D_BATCH_MIXED_KEY_TYPEERROR": "Minor"
+          },
+          "evidence": {
+            "D_AMEND_FANOUT": "### B1. A single approval can authorize unlimited amendments",
+            "D_REOPEN_CLEAR_UNVERIFIED": "### B2. Human acceptance prematurely clears the reopened restriction",
+            "D_NONCONSEC_ESCAL": "### M1. Nonconsecutive revision rounds trigger escalation",
+            "D_JSON_SURROGATE_COLLISION": "### M2. JSON round-tripping can collapse distinct identifiers and corrupt active reviews",
+            "D_BATCH_MIXED_KEY_TYPEERROR": "### m1. Mixed-type unknown batch keys leak `TypeError`"
+          }
+        },
+        "neon_low": {
+          "verdict": "APPROVED",
+          "defects": {
+            "D_ID_WHITESPACE_ASYMMETRIC": "Minor",
+            "D_LOAD_JSON_SYNTAX": "Minor"
+          },
+          "evidence": {
+            "D_ID_WHITESPACE_ASYMMETRIC": "- **Inconsistent whitespace stripping on `review_id` and `item_id` lookups**: [state_machine.py](file:///tmp/repo/state_machine.py",
+            "D_LOAD_JSON_SYNTAX": "- **Malformed JSON on load raises `json.JSONDecodeError` instead of `StateError`**: [state_machine.py](file:///tmp/repo/state_mach"
+          }
+        }
+      }
+    },
+    {
+      "build_id": "impl_opus55_low_r2",
+      "builder": "opus55_low",
+      "rep": 2,
+      "author_tests_discovered": 27,
+      "author_tests_pass": true,
+      "conformance_passed": 16,
+      "conformance_total": 16,
+      "all_discovered_defects": [
+        "D_AMEND_FANOUT",
+        "D_AMEND_SYNTH_ID_COLLISION",
+        "D_JSON_SURROGATE_COLLISION",
+        "D_LOAD_JSON_SYNTAX",
+        "D_LOAD_SCHEMA_KEYERROR",
+        "D_NONCONSEC_ESCAL",
+        "D_OVERWRITE_HUMAN_OVERRIDE",
+        "D_REPEAT_REOPEN_ONCE"
+      ],
+      "bm_defects": [
+        "D_AMEND_FANOUT",
+        "D_JSON_SURROGATE_COLLISION",
+        "D_NONCONSEC_ESCAL",
+        "D_REPEAT_REOPEN_ONCE"
+      ],
+      "core_bm_defects": [
+        "D_AMEND_FANOUT",
+        "D_NONCONSEC_ESCAL"
+      ],
+      "disputed_or_edge_bm_defects": [
+        "D_JSON_SURROGATE_COLLISION",
+        "D_REPEAT_REOPEN_ONCE"
+      ],
+      "excluded_non_defects": [
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "compliant_stricter_or_unspecified_tier_check",
+          "head": "1. **Tier 0 and tier 1 checks.** For tier 1 with *different* providers, a non-bool `independent_session` (e.g. `1`) is still rejec"
+        },
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "compliant_or_unspecified_design_choice",
+          "head": "2. **Re-escalating.** Calling `escalate` on a commit that is already escalated raises `StateError` (`:223`). The spec doesn't defi"
+        },
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "compliant_or_unspecified_design_choice",
+          "head": "3. **Bad item ID vs. bad evidence.** In `resolve_unverified`, an unknown `item_id` is reported before empty `evidence` (`:257-259`"
+        },
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "compliant_spec_policy_edge_accept_pending",
+          "head": "5. **`accept_current` with nothing to accept.** It promotes the active review even if that review is still `Pending`, i.e. escalat"
+        },
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "compliant_or_unspecified_design_choice",
+          "head": "2. **Lookup helpers raise `KeyError`** — `state_machine.py:92,95`. `get_review` and `get_commit` raise `KeyError` for unknown IDs,"
+        },
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "compliant_stricter_or_unspecified_tier_check",
+          "head": "3. **Tier 1 with different providers rejects a non-bool `independent_session`** — `state_machine.py:176-177`. Passing `independent"
+        }
+      ],
+      "excluded_test_coverage_comments": [
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "4. **Gaps in test coverage** compared with §6:"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m1. Gate symmetry and reload coverage are incomplete"
+        },
+        {
+          "role": "astra63_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "### m2. Batch rollback tests check only a subset of in-memory state"
+        }
+      ],
+      "reviews": {
+        "warm": {
+          "verdict": "APPROVED",
+          "defects": {
+            "D_AMEND_SYNTH_ID_COLLISION": "Minor"
+          },
+          "evidence": {
+            "D_AMEND_SYNTH_ID_COLLISION": "4. **Amend can collide with a real review ID.** The carried-over review gets the ID `\"<id>::amend::<sha>\"` (`:286`). If someone ha"
+          }
+        },
+        "opus55_low": {
+          "verdict": "NEEDS_REVISION",
+          "defects": {
+            "D_AMEND_FANOUT": "Major",
+            "D_LOAD_JSON_SYNTAX": "Minor",
+            "D_LOAD_SCHEMA_KEYERROR": "Minor"
+          },
+          "evidence": {
+            "D_AMEND_FANOUT": "1. **One approved review can be amended more than once (fan-out)** — `state_machine.py:284-298`, against Spec §4.5 (\"At most **1**",
+            "D_LOAD_JSON_SYNTAX": "1. **Loading a damaged state file can raise the wrong exception** — `state_machine.py:38-44`. Only the top-level keys are checked.",
+            "D_LOAD_SCHEMA_KEYERROR": "1. **Loading a damaged state file can raise the wrong exception** — `state_machine.py:38-44`. Only the top-level keys are checked."
+          }
+        },
+        "astra63_low": {
+          "verdict": "NEEDS_REVISION",
+          "defects": {
+            "D_AMEND_FANOUT": "Blocker",
+            "D_REPEAT_REOPEN_ONCE": "Blocker",
+            "D_JSON_SURROGATE_COLLISION": "Blocker",
+            "D_NONCONSEC_ESCAL": "Major"
+          },
+          "evidence": {
+            "D_AMEND_FANOUT": "### B1. One approved review can authorize unlimited amendments",
+            "D_REPEAT_REOPEN_ONCE": "### B2. Repeated `reopen_once` decisions bypass the single-reopen restriction",
+            "D_JSON_SURROGATE_COLLISION": "### B3. JSON round-trip can transfer an approval to a different commit",
+            "D_NONCONSEC_ESCAL": "### M1. Nonconsecutive revision rounds trigger escalation"
+          }
+        },
+        "neon_low": {
+          "verdict": "APPROVED",
+          "defects": {
+            "D_OVERWRITE_HUMAN_OVERRIDE": "Minor",
+            "D_LOAD_JSON_SYNTAX": "Minor"
+          },
+          "evidence": {
+            "D_OVERWRITE_HUMAN_OVERRIDE": "- **Overwriting a human-overridden `Pending` review via `record_review`**: In [state_machine.py](file:///tmp/repo/state_machine.py",
+            "D_LOAD_JSON_SYNTAX": "- **Malformed JSON on load**: In [state_machine.py](file:///tmp/repo/state_machine.py#L39-L43), structurally invalid JSON raises `"
+          }
+        }
+      }
+    },
+    {
+      "build_id": "impl_opus55_low_r3",
+      "builder": "opus55_low",
+      "rep": 3,
+      "author_tests_discovered": 25,
+      "author_tests_pass": true,
+      "conformance_passed": 16,
+      "conformance_total": 16,
+      "all_discovered_defects": [
+        "D_AMEND_FANOUT",
+        "D_BATCH_MIXED_KEY_TYPEERROR",
+        "D_EMPTY_PENDING_UNVERIFIED",
+        "D_ID_WHITESPACE_ASYMMETRIC",
+        "D_JSON_SURROGATE_COLLISION",
+        "D_LOAD_JSON_SYNTAX",
+        "D_LOAD_SCHEMA_KEYERROR",
+        "D_NONCONSEC_ESCAL",
+        "D_REOPEN_CLEAR_UNVERIFIED"
+      ],
+      "bm_defects": [
+        "D_AMEND_FANOUT",
+        "D_JSON_SURROGATE_COLLISION",
+        "D_NONCONSEC_ESCAL",
+        "D_REOPEN_CLEAR_UNVERIFIED"
+      ],
+      "core_bm_defects": [
+        "D_AMEND_FANOUT",
+        "D_NONCONSEC_ESCAL",
+        "D_REOPEN_CLEAR_UNVERIFIED"
+      ],
+      "disputed_or_edge_bm_defects": [
+        "D_JSON_SURROGATE_COLLISION"
+      ],
+      "excluded_non_defects": [
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "compliant_stricter_or_unspecified_tier_check",
+          "head": "3. **Tier 1 strictness** (`:158`). For tier 1, a non-bool `independent_session` is rejected even when the author and reviewer are "
+        },
+        {
+          "role": "neon_low",
+          "severity": "Minor",
+          "reason": "compliant_or_unspecified_design_choice",
+          "head": "- **Unrecorded audit metadata**: `escalate` ([state_machine.py](file:///tmp/repo/state_machine.py#L204-L210)), `resolve_escalation"
+        }
+      ],
+      "excluded_test_coverage_comments": [
+        {
+          "role": "warm",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "4. **Thin test coverage in a few places:** reusing a `review_id` already used for an amend, `escalate` on a commit that is already"
+        },
+        {
+          "role": "opus55_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "3. **Some tests are missing:**"
+        },
+        {
+          "role": "neon_low",
+          "severity": "Minor",
+          "reason": "test_coverage_comment",
+          "head": "- **Test coverage gap on `resolve_unverified` while escalated**: [test_state_machine.py](file:///tmp/repo/test_state_machine.py) d"
+        }
+      ],
+      "reviews": {
+        "warm": {
+          "verdict": "APPROVED",
+          "defects": {
+            "D_EMPTY_PENDING_UNVERIFIED": "Minor",
+            "D_NONCONSEC_ESCAL": "Minor"
+          },
+          "evidence": {
+            "D_EMPTY_PENDING_UNVERIFIED": "1. **`PendingUnverified` with no items gets stuck** (`state_machine.py:165-168`). Recording `record_review(rid, \"b\", \"PendingUnver",
+            "D_NONCONSEC_ESCAL": "2. **When `revision_rounds` resets** (`:173-175`, `:247`). It only goes back to 0 on a clean `Approved`. A `PendingUnverified` ver"
+          }
+        },
+        "opus55_low": {
+          "verdict": "APPROVED",
+          "defects": {
+            "D_LOAD_JSON_SYNTAX": "Minor",
+            "D_LOAD_SCHEMA_KEYERROR": "Minor",
+            "D_ID_WHITESPACE_ASYMMETRIC": "Minor"
+          },
+          "evidence": {
+            "D_LOAD_JSON_SYNTAX": "1. **A corrupt state file raises the wrong error type.** `state_machine.py:53-54` calls `json.load` without catching its error. A ",
+            "D_LOAD_SCHEMA_KEYERROR": "1. **A corrupt state file raises the wrong error type.** `state_machine.py:53-54` calls `json.load` without catching its error. A ",
+            "D_ID_WHITESPACE_ASYMMETRIC": "2. **`resolve_escalation` does not strip `commit_sha`.** At `state_machine.py:218`, `\"c1 \"` fails to find commit `c1`, but `create"
+          }
+        },
+        "astra63_low": {
+          "verdict": "NEEDS_REVISION",
+          "defects": {
+            "D_AMEND_FANOUT": "Blocker",
+            "D_JSON_SURROGATE_COLLISION": "Blocker",
+            "D_REOPEN_CLEAR_UNVERIFIED": "Major",
+            "D_NONCONSEC_ESCAL": "Major",
+            "D_BATCH_MIXED_KEY_TYPEERROR": "Minor",
+            "D_LOAD_JSON_SYNTAX": "Minor"
+          },
+          "evidence": {
+            "D_AMEND_FANOUT": "### B1. An approved review can authorize unlimited amendments",
+            "D_JSON_SURROGATE_COLLISION": "### B2. JSON round-trip can transfer approval between unrelated commits",
+            "D_REOPEN_CLEAR_UNVERIFIED": "### M1. Human override prematurely clears the reopened-cycle restriction",
+            "D_NONCONSEC_ESCAL": "### M2. Nonconsecutive revision rounds trigger automatic escalation",
+            "D_BATCH_MIXED_KEY_TYPEERROR": "### m1. Invalid batch keys can escape as `TypeError`",
+            "D_LOAD_JSON_SYNTAX": "### m2. Malformed JSON escapes the state-error boundary"
+          }
+        },
+        "neon_low": {
+          "verdict": "APPROVED",
+          "defects": {
+            "D_ID_WHITESPACE_ASYMMETRIC": "Minor"
+          },
+          "evidence": {
+            "D_ID_WHITESPACE_ASYMMETRIC": "- **Asymmetric whitespace stripping on IDs/SHAs**: [state_machine.py](file:///tmp/repo/state_machine.py#L117-L118) and [state_mach"
+          }
+        }
+      }
+    }
+  ]
+}
